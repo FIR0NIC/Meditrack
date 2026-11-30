@@ -62,11 +62,11 @@
             // lblInventoryName
             // 
             lblInventoryName.AutoSize = true;
-            lblInventoryName.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblInventoryName.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblInventoryName.ForeColor = Color.White;
             lblInventoryName.Location = new Point(611, 12);
             lblInventoryName.Name = "lblInventoryName";
-            lblInventoryName.Size = new Size(229, 21);
+            lblInventoryName.Size = new Size(196, 20);
             lblInventoryName.TabIndex = 21;
             lblInventoryName.Text = "Name | Inventory Manager";
             // 
@@ -93,7 +93,7 @@
             titleLabel.ForeColor = Color.White;
             titleLabel.Location = new Point(12, 12);
             titleLabel.Name = "titleLabel";
-            titleLabel.Size = new Size(100, 21);
+            titleLabel.Size = new Size(148, 21);
             titleLabel.TabIndex = 0;
             titleLabel.Text = "MediTrack System";
             // 
@@ -115,7 +115,6 @@
             btnManageStocks.Text = "INVENTORY ";
             btnManageStocks.TextAlign = ContentAlignment.BottomCenter;
             btnManageStocks.UseVisualStyleBackColor = false;
-            //btnManageStocks.Click += btnManageStocks_Click;
             // 
             // btnManageProducts
             // 
@@ -135,7 +134,6 @@
             btnManageProducts.Text = "PRODUCTS";
             btnManageProducts.TextAlign = ContentAlignment.BottomCenter;
             btnManageProducts.UseVisualStyleBackColor = false;
-            //btnManageProducts.Click += btnManageProducts_Click;
             // 
             // dgvInventStatus
             // 
@@ -193,7 +191,7 @@
             btnLogOut.BorderSize = 0;
             btnLogOut.FlatAppearance.BorderSize = 0;
             btnLogOut.FlatStyle = FlatStyle.Flat;
-            btnLogOut.Font = new Font("Dubai", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnLogOut.Font = new Font("Microsoft Sans Serif", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnLogOut.ForeColor = Color.White;
             btnLogOut.Location = new Point(37, 592);
             btnLogOut.Name = "btnLogOut";
@@ -212,7 +210,7 @@
             btnRefresh.BorderSize = 0;
             btnRefresh.FlatAppearance.BorderSize = 0;
             btnRefresh.FlatStyle = FlatStyle.Flat;
-            btnRefresh.Font = new Font("Dubai", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRefresh.Font = new Font("Microsoft Sans Serif", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnRefresh.ForeColor = Color.White;
             btnRefresh.Location = new Point(789, 589);
             btnRefresh.Name = "btnRefresh";
@@ -226,15 +224,15 @@
             // 
             label12.AutoSize = true;
             label12.BackColor = Color.LightSteelBlue;
-            label12.Font = new Font("Century Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label12.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label12.ForeColor = Color.Black;
             label12.Location = new Point(24, 87);
             label12.Name = "label12";
-            label12.Size = new Size(162, 19);
+            label12.Size = new Size(198, 20);
             label12.TabIndex = 62;
             label12.Text = "INVENTORY PREVIEW";
             // 
-            // InventoryManagerDashboard
+            // ReceptionistDashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -248,7 +246,7 @@
             Controls.Add(titleBar);
             FormBorderStyle = FormBorderStyle.None;
             Icon = (Icon)resources.GetObject("$this.Icon");
-            Name = "InventoryManagerDashboard";
+            Name = "ReceptionistDashboard";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "InventoryManagerDashboard";
             titleBar.ResumeLayout(false);

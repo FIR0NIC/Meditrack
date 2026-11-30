@@ -117,7 +117,12 @@ namespace MediTrack
             this.Hide();
         }
 
-        
+        private void titleBar_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+
 
         /*
 
