@@ -32,6 +32,7 @@
             lblAdminName = new Label();
             closeButton = new Button();
             titleLabel = new Label();
+            lblHeader = new Label();
             titleBar.SuspendLayout();
             SuspendLayout();
             // 
@@ -85,12 +86,24 @@
             titleLabel.TabIndex = 0;
             titleLabel.Text = "MediTrack System";
             // 
+            // lblHeader
+            // 
+            lblHeader.AutoSize = true;
+            lblHeader.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblHeader.ForeColor = Color.FromArgb(44, 62, 80);
+            lblHeader.Location = new Point(28, 62);
+            lblHeader.Name = "lblHeader";
+            lblHeader.Size = new Size(175, 37);
+            lblHeader.TabIndex = 20;
+            lblHeader.Text = "AUDIT LOGS";
+            // 
             // AuditLogs
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ButtonFace;
             ClientSize = new Size(1266, 775);
+            Controls.Add(lblHeader);
             Controls.Add(titleBar);
             Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             FormBorderStyle = FormBorderStyle.None;
@@ -100,6 +113,7 @@
             titleBar.ResumeLayout(false);
             titleBar.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -108,5 +122,6 @@
         private Label lblAdminName;
         private Button closeButton;
         private Label titleLabel;
+        private Label lblHeader;
     }
 }

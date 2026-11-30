@@ -3,24 +3,24 @@
   "WorkspaceRootPath": "F:\\Meditrack\\MediTrack\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|F:\\Meditrack\\MediTrack\\meditrack\\admin\\admindashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|f:\\meditrack\\meditrack\\meditrack\\admin\\admindashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|solutionrelative:meditrack\\admin\\admindashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|f:\\meditrack\\meditrack\\meditrack\\admin\\auditlogs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|solutionrelative:meditrack\\admin\\auditlogs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|F:\\Meditrack\\MediTrack\\meditrack\\admin\\reports.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|solutionrelative:meditrack\\admin\\reports.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|f:\\meditrack\\meditrack\\meditrack\\login\\helperclasses\\loginservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|solutionrelative:meditrack\\login\\helperclasses\\loginservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|F:\\Meditrack\\MediTrack\\meditrack\\admin\\auditlogs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|solutionrelative:meditrack\\admin\\auditlogs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|f:\\meditrack\\meditrack\\meditrack\\admin\\manageusers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|solutionrelative:meditrack\\admin\\manageusers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|f:\\meditrack\\meditrack\\meditrack\\login\\helperclasses\\loginservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|solutionrelative:meditrack\\login\\helperclasses\\loginservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|F:\\Meditrack\\MediTrack\\meditrack\\admin\\manageusers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
@@ -103,12 +103,12 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "Reports.cs [Design]",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\Reports.cs",
               "RelativeDocumentMoniker": "MediTrack\\Admin\\Reports.cs",
-              "ToolTip": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\Reports.cs [Design]",
-              "RelativeToolTip": "MediTrack\\Admin\\Reports.cs [Design]",
+              "ToolTip": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\Reports.cs [Design]*",
+              "RelativeToolTip": "MediTrack\\Admin\\Reports.cs [Design]*",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-30T11:32:06.854Z",
               "IsPinned": true,
@@ -116,12 +116,12 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "AuditLogs.cs [Design]",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\AuditLogs.cs",
               "RelativeDocumentMoniker": "MediTrack\\Admin\\AuditLogs.cs",
-              "ToolTip": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\AuditLogs.cs [Design]",
-              "RelativeToolTip": "MediTrack\\Admin\\AuditLogs.cs [Design]",
+              "ToolTip": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\AuditLogs.cs [Design]*",
+              "RelativeToolTip": "MediTrack\\Admin\\AuditLogs.cs [Design]*",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-30T11:32:48.615Z",
               "IsPinned": true,
@@ -129,13 +129,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 3,
               "Title": "ManageUsers.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\ManageUsers.cs",
               "RelativeDocumentMoniker": "MediTrack\\Admin\\ManageUsers.cs",
               "ToolTip": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\ManageUsers.cs",
               "RelativeToolTip": "MediTrack\\Admin\\ManageUsers.cs",
-              "ViewState": "AgIAAKMCAAAAAAAAAAA2wOMCAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAKQCAAAAAAAAAAAUwOMCAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-30T12:19:07.004Z",
               "EditorCaption": ""
@@ -153,7 +153,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "LoginService.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\LogIn\\HelperClasses\\LoginService.cs",
               "RelativeDocumentMoniker": "MediTrack\\LogIn\\HelperClasses\\LoginService.cs",

@@ -32,6 +32,8 @@
             lblAdminName = new Label();
             closeButton = new Button();
             titleLabel = new Label();
+            lblHeader = new Label();
+            btnExport = new Button();
             titleBar.SuspendLayout();
             SuspendLayout();
             // 
@@ -85,12 +87,35 @@
             titleLabel.TabIndex = 0;
             titleLabel.Text = "MediTrack System";
             // 
+            // lblHeader
+            // 
+            lblHeader.AutoSize = true;
+            lblHeader.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblHeader.ForeColor = Color.FromArgb(44, 62, 80);
+            lblHeader.Location = new Point(28, 62);
+            lblHeader.Name = "lblHeader";
+            lblHeader.Size = new Size(134, 37);
+            lblHeader.TabIndex = 19;
+            lblHeader.Text = "REPORTS";
+            // 
+            // btnExport
+            // 
+            btnExport.BackColor = Color.FromArgb(58, 110, 155);
+            btnExport.Location = new Point(1120, 124);
+            btnExport.Name = "btnExport";
+            btnExport.Size = new Size(118, 36);
+            btnExport.TabIndex = 20;
+            btnExport.Text = "Export CSV";
+            btnExport.UseVisualStyleBackColor = false;
+            // 
             // Reports
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ButtonFace;
             ClientSize = new Size(1266, 775);
+            Controls.Add(btnExport);
+            Controls.Add(lblHeader);
             Controls.Add(titleBar);
             Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             FormBorderStyle = FormBorderStyle.None;
@@ -100,6 +125,7 @@
             titleBar.ResumeLayout(false);
             titleBar.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -108,5 +134,7 @@
         private Label lblAdminName;
         private Button closeButton;
         private Label titleLabel;
+        private Label lblHeader;
+        private Button btnExport;
     }
 }
