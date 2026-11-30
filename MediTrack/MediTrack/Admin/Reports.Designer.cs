@@ -33,7 +33,9 @@
             closeButton = new Button();
             titleLabel = new Label();
             lblHeader = new Label();
-            btnExport = new Button();
+            btnExport = new RoundedButton();
+            btnBack = new RoundedButton();
+            lblRecordCount = new Label();
             titleBar.SuspendLayout();
             SuspendLayout();
             // 
@@ -100,20 +102,62 @@
             // 
             // btnExport
             // 
-            btnExport.BackColor = Color.FromArgb(58, 110, 155);
+            btnExport.BackColor = Color.SteelBlue;
+            btnExport.BorderColor = Color.Transparent;
+            btnExport.BorderRadius = 10;
+            btnExport.BorderSize = 0;
+            btnExport.Cursor = Cursors.Hand;
+            btnExport.FlatAppearance.BorderSize = 0;
+            btnExport.FlatAppearance.MouseDownBackColor = Color.FromArgb(44, 62, 80);
+            btnExport.FlatAppearance.MouseOverBackColor = Color.FromArgb(58, 110, 155);
+            btnExport.FlatStyle = FlatStyle.Flat;
+            btnExport.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnExport.ForeColor = Color.White;
             btnExport.Location = new Point(1120, 124);
             btnExport.Name = "btnExport";
             btnExport.Size = new Size(118, 36);
-            btnExport.TabIndex = 20;
+            btnExport.TabIndex = 23;
             btnExport.Text = "Export CSV";
             btnExport.UseVisualStyleBackColor = false;
+            // 
+            // btnBack
+            // 
+            btnBack.BackColor = Color.SteelBlue;
+            btnBack.BorderColor = Color.Transparent;
+            btnBack.BorderRadius = 10;
+            btnBack.BorderSize = 0;
+            btnBack.Cursor = Cursors.Hand;
+            btnBack.FlatAppearance.BorderSize = 0;
+            btnBack.FlatAppearance.MouseDownBackColor = Color.FromArgb(44, 62, 80);
+            btnBack.FlatAppearance.MouseOverBackColor = Color.FromArgb(58, 110, 155);
+            btnBack.FlatStyle = FlatStyle.Flat;
+            btnBack.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnBack.ForeColor = Color.White;
+            btnBack.Location = new Point(28, 625);
+            btnBack.Name = "btnBack";
+            btnBack.Size = new Size(86, 35);
+            btnBack.TabIndex = 24;
+            btnBack.Text = "Back";
+            btnBack.UseVisualStyleBackColor = false;
+            // 
+            // lblRecordCount
+            // 
+            lblRecordCount.AutoSize = true;
+            lblRecordCount.ForeColor = Color.FromArgb(44, 62, 80);
+            lblRecordCount.Location = new Point(1160, 633);
+            lblRecordCount.Name = "lblRecordCount";
+            lblRecordCount.Size = new Size(64, 17);
+            lblRecordCount.TabIndex = 26;
+            lblRecordCount.Text = "0 records";
             // 
             // Reports
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ButtonFace;
-            ClientSize = new Size(1266, 775);
+            ClientSize = new Size(1266, 684);
+            Controls.Add(lblRecordCount);
+            Controls.Add(btnBack);
             Controls.Add(btnExport);
             Controls.Add(lblHeader);
             Controls.Add(titleBar);
@@ -135,6 +179,8 @@
         private Button closeButton;
         private Label titleLabel;
         private Label lblHeader;
-        private Button btnExport;
+        private RoundedButton btnExport;
+        private RoundedButton btnBack;
+        private Label lblRecordCount;
     }
 }
