@@ -36,6 +36,7 @@
             btnExport = new RoundedButton();
             btnBack = new RoundedButton();
             lblRecordCount = new Label();
+            cmbReportType = new ComboBox();
             titleBar.SuspendLayout();
             SuspendLayout();
             // 
@@ -142,7 +143,7 @@
             // 
             // lblRecordCount
             // 
-            lblRecordCount.AutoSize = true;
+            lblRecordCount.Anchor = AnchorStyles.Right;
             lblRecordCount.ForeColor = Color.FromArgb(44, 62, 80);
             lblRecordCount.Location = new Point(1160, 633);
             lblRecordCount.Name = "lblRecordCount";
@@ -150,12 +151,23 @@
             lblRecordCount.TabIndex = 26;
             lblRecordCount.Text = "0 records";
             // 
+            // cmbReportType
+            // 
+            cmbReportType.DropDownWidth = 121;
+            cmbReportType.FormattingEnabled = true;
+            cmbReportType.Items.AddRange(new object[] { "" });
+            cmbReportType.Location = new Point(28, 130);
+            cmbReportType.Name = "cmbReportType";
+            cmbReportType.Size = new Size(220, 25);
+            cmbReportType.TabIndex = 27;
+            // 
             // Reports
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ButtonFace;
             ClientSize = new Size(1266, 684);
+            Controls.Add(cmbReportType);
             Controls.Add(lblRecordCount);
             Controls.Add(btnBack);
             Controls.Add(btnExport);
@@ -182,5 +194,6 @@
         private RoundedButton btnExport;
         private RoundedButton btnBack;
         private Label lblRecordCount;
+        private ComboBox cmbReportType;
     }
 }
