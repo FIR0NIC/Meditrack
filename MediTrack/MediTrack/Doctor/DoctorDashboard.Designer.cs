@@ -36,8 +36,8 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DoctorDashboard));
             titleBar = new Panel();
             closeButton = new Button();
-            lblDoctorName = new Label();
             titleLabel = new Label();
+            lblDoctorName = new Label();
             btnLogOut = new RoundedButton();
             contextMenuStrip1 = new ContextMenuStrip(components);
             panel1 = new Panel();
@@ -45,21 +45,21 @@
             txtPatientNumber = new CustomControls.CustomTextBox();
             label6 = new Label();
             label3 = new Label();
-            label2 = new Label();
-            lblNoOfPatients = new Label();
-            panel2 = new Panel();
             label8 = new Label();
+            panel2 = new Panel();
+            lblNoOfPatients = new Label();
+            label2 = new Label();
             usersBindingSource = new BindingSource(components);
             lblProducts = new Label();
             dgvPatientRecords = new DataGridView();
             btnEditProfile = new RoundedButton();
             panel3 = new Panel();
-            label1 = new Label();
+            lblContactNo = new Label();
+            lblEmail = new Label();
             lblSpecialization = new Label();
+            label1 = new Label();
             btnDoctorAvailability = new RoundedButton();
             label4 = new Label();
-            lblEmail = new Label();
-            lblContactNo = new Label();
             titleBar.SuspendLayout();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -95,6 +95,18 @@
             closeButton.TabIndex = 17;
             closeButton.Text = " X";
             closeButton.UseVisualStyleBackColor = false;
+            closeButton.Click += closeButton_Click;
+            // 
+            // titleLabel
+            // 
+            titleLabel.AutoSize = true;
+            titleLabel.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            titleLabel.ForeColor = Color.White;
+            titleLabel.Location = new Point(12, 10);
+            titleLabel.Name = "titleLabel";
+            titleLabel.Size = new Size(148, 21);
+            titleLabel.TabIndex = 0;
+            titleLabel.Text = "MediTrack System";
             // 
             // lblDoctorName
             // 
@@ -107,17 +119,6 @@
             lblDoctorName.TabIndex = 20;
             lblDoctorName.Text = "doctorName";
             lblDoctorName.Click += lblCashierName_Click;
-            // 
-            // titleLabel
-            // 
-            titleLabel.AutoSize = true;
-            titleLabel.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            titleLabel.ForeColor = Color.White;
-            titleLabel.Location = new Point(12, 10);
-            titleLabel.Name = "titleLabel";
-            titleLabel.Size = new Size(148, 21);
-            titleLabel.TabIndex = 0;
-            titleLabel.Text = "MediTrack System";
             // 
             // btnLogOut
             // 
@@ -135,6 +136,7 @@
             btnLogOut.TabIndex = 21;
             btnLogOut.Text = "LOGOUT";
             btnLogOut.UseVisualStyleBackColor = false;
+            btnLogOut.Click += btnLogOut_Click;
             // 
             // contextMenuStrip1
             // 
@@ -217,17 +219,29 @@
             label3.TabIndex = 22;
             label3.Text = "Patient Number:";
             // 
-            // label2
+            // label8
             // 
-            label2.AutoSize = true;
-            label2.BackColor = Color.LightSteelBlue;
-            label2.Font = new Font("Century Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.ForeColor = Color.Black;
-            label2.Location = new Point(44, 63);
-            label2.Name = "label2";
-            label2.Size = new Size(180, 19);
-            label2.TabIndex = 21;
-            label2.Text = "PATIENT INFORMATION";
+            label8.AutoSize = true;
+            label8.BackColor = SystemColors.Control;
+            label8.Font = new Font("Century Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label8.ForeColor = Color.Black;
+            label8.Location = new Point(13, 109);
+            label8.Name = "label8";
+            label8.Size = new Size(115, 19);
+            label8.TabIndex = 27;
+            label8.Text = "No. of Patients";
+            label8.TextAlign = ContentAlignment.MiddleCenter;
+            label8.Click += label8_Click;
+            // 
+            // panel2
+            // 
+            panel2.BackColor = SystemColors.ControlLight;
+            panel2.Controls.Add(lblNoOfPatients);
+            panel2.Location = new Point(153, 86);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(82, 66);
+            panel2.TabIndex = 26;
+            panel2.Paint += panel2_Paint;
             // 
             // lblNoOfPatients
             // 
@@ -243,29 +257,17 @@
             lblNoOfPatients.TextAlign = ContentAlignment.MiddleCenter;
             lblNoOfPatients.Click += lblTotalPrice_Click;
             // 
-            // panel2
+            // label2
             // 
-            panel2.BackColor = SystemColors.ControlLight;
-            panel2.Controls.Add(lblNoOfPatients);
-            panel2.Location = new Point(153, 86);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(82, 66);
-            panel2.TabIndex = 26;
-            panel2.Paint += panel2_Paint;
-            // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.BackColor = SystemColors.Control;
-            label8.Font = new Font("Century Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label8.ForeColor = Color.Black;
-            label8.Location = new Point(13, 109);
-            label8.Name = "label8";
-            label8.Size = new Size(115, 19);
-            label8.TabIndex = 27;
-            label8.Text = "No. of Patients";
-            label8.TextAlign = ContentAlignment.MiddleCenter;
-            label8.Click += label8_Click;
+            label2.AutoSize = true;
+            label2.BackColor = Color.LightSteelBlue;
+            label2.Font = new Font("Century Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.ForeColor = Color.Black;
+            label2.Location = new Point(44, 63);
+            label2.Name = "label2";
+            label2.Size = new Size(180, 19);
+            label2.TabIndex = 21;
+            label2.Text = "PATIENT INFORMATION";
             // 
             // lblProducts
             // 
@@ -356,6 +358,39 @@
             panel3.Size = new Size(312, 162);
             panel3.TabIndex = 60;
             // 
+            // lblContactNo
+            // 
+            lblContactNo.AutoSize = true;
+            lblContactNo.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblContactNo.ForeColor = Color.Black;
+            lblContactNo.Location = new Point(14, 86);
+            lblContactNo.Name = "lblContactNo";
+            lblContactNo.Size = new Size(97, 21);
+            lblContactNo.TabIndex = 23;
+            lblContactNo.Text = "contactNo";
+            // 
+            // lblEmail
+            // 
+            lblEmail.AutoSize = true;
+            lblEmail.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblEmail.ForeColor = Color.Black;
+            lblEmail.Location = new Point(13, 119);
+            lblEmail.Name = "lblEmail";
+            lblEmail.Size = new Size(52, 21);
+            lblEmail.TabIndex = 22;
+            lblEmail.Text = "email";
+            // 
+            // lblSpecialization
+            // 
+            lblSpecialization.AutoSize = true;
+            lblSpecialization.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblSpecialization.ForeColor = Color.Black;
+            lblSpecialization.Location = new Point(13, 52);
+            lblSpecialization.Name = "lblSpecialization";
+            lblSpecialization.Size = new Size(104, 21);
+            lblSpecialization.TabIndex = 21;
+            lblSpecialization.Text = "specializtion";
+            // 
             // label1
             // 
             label1.AutoSize = true;
@@ -368,17 +403,6 @@
             label1.TabIndex = 61;
             label1.Text = "PROFILE";
             label1.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // lblSpecialization
-            // 
-            lblSpecialization.AutoSize = true;
-            lblSpecialization.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSpecialization.ForeColor = Color.Black;
-            lblSpecialization.Location = new Point(13, 52);
-            lblSpecialization.Name = "lblSpecialization";
-            lblSpecialization.Size = new Size(104, 21);
-            lblSpecialization.TabIndex = 21;
-            lblSpecialization.Text = "specializtion";
             // 
             // btnDoctorAvailability
             // 
@@ -397,6 +421,7 @@
             btnDoctorAvailability.Text = "Unavailable";
             btnDoctorAvailability.TextAlign = ContentAlignment.TopCenter;
             btnDoctorAvailability.UseVisualStyleBackColor = false;
+            btnDoctorAvailability.Click += btnDoctorAvailability_Click;
             // 
             // label4
             // 
@@ -410,28 +435,6 @@
             label4.TabIndex = 62;
             label4.Text = "MY STATUS";
             label4.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // lblEmail
-            // 
-            lblEmail.AutoSize = true;
-            lblEmail.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblEmail.ForeColor = Color.Black;
-            lblEmail.Location = new Point(13, 119);
-            lblEmail.Name = "lblEmail";
-            lblEmail.Size = new Size(52, 21);
-            lblEmail.TabIndex = 22;
-            lblEmail.Text = "email";
-            // 
-            // lblContactNo
-            // 
-            lblContactNo.AutoSize = true;
-            lblContactNo.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblContactNo.ForeColor = Color.Black;
-            lblContactNo.Location = new Point(14, 86);
-            lblContactNo.Name = "lblContactNo";
-            lblContactNo.Size = new Size(97, 21);
-            lblContactNo.TabIndex = 23;
-            lblContactNo.Text = "contactNo";
             // 
             // DoctorDashboard
             // 
@@ -455,6 +458,7 @@
             Name = "DoctorDashboard";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Form1";
+            Load += DoctorDashboard_Load;
             titleBar.ResumeLayout(false);
             titleBar.PerformLayout();
             panel1.ResumeLayout(false);

@@ -11,7 +11,7 @@ namespace MediTrack
 {
     public partial class DoctorDashboard : BaseForm
     {
-        private readonly string _username, _companyName, _companyId, _userId, _sessionToken;       
+        private readonly string _username, _companyName, _companyId, _userId, _sessionToken;
         private DataTable _productsTable;
         private bool _isCartView = false;
         private bool _suppressSelectionChanged = false;
@@ -25,7 +25,7 @@ namespace MediTrack
 
             _username = username;
             _companyName = companyName;
-            
+
             _userId = userId;
             _sessionToken = sessionToken;
 
@@ -66,5 +66,102 @@ namespace MediTrack
             doctorInformation.Show();
         }
 
+        private void btnDoctorAvailability_Click(object sender, EventArgs e)
+        {
+            if (btnDoctorAvailability.Text == "Unavailable")
+            {
+                btnDoctorAvailability.Text = "Available";
+                btnDoctorAvailability.BackColor = Color.Green;
+            }
+            else
+            {
+                DialogResult result = MessageBox.Show(
+                    "Set your status to Unavailable?",
+                    "Confirm Status Change",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (result == DialogResult.Yes)
+                {
+                    btnDoctorAvailability.Text = "Unavailable";
+                    btnDoctorAvailability.BackColor = Color.Firebrick;
+                }
+            }
+        }
+
+        private void DoctorDashboard_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private async void btnLogOut_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Are you sure you want to log out?", "Confirm Logout",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+            _isClosing = true;
+            // CRITICAL: Set static flag first
+            BaseForm.SetAppExiting(true);
+
+            // Stop the session timer
+            StopSessionMonitoring();
+
+            try
+            {
+                // Terminate session in database
+                await _loginService.LogoutSessionAsync(_userId, _sessionToken);
+                await LogLogoutAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Logout error: {ex.Message}");
+            }
+
+            // Navigate to login form and close current
+            new LogInForm().Show();
+            this.Close();
+        }
+        private async Task LogLogoutAsync()
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(_companyId))
+                {
+                    //await AuditService.LogLogoutAsync(_username, _companyId, Environment.MachineName);
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Logout audit failed: {ex.Message}");
+            }
+        }
+
+        private async void closeButton_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Are you sure you want to log out?", "Confirm Logout",
+               MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+            _isClosing = true;
+            // CRITICAL: Set static flag first
+            BaseForm.SetAppExiting(true);
+
+            // Stop the session timer
+            StopSessionMonitoring();
+
+            try
+            {
+                // Terminate session in database
+                await _loginService.LogoutSessionAsync(_userId, _sessionToken);
+                await LogLogoutAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Logout error: {ex.Message}");
+            }
+
+            // Navigate to login form and close current
+            new LogInForm().Show();
+            this.Close();
+        }
     }
 }
