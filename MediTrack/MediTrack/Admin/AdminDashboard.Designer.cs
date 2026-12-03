@@ -150,6 +150,7 @@
             btnSalesReport.Text = "REPORTS";
             btnSalesReport.TextAlign = ContentAlignment.BottomCenter;
             btnSalesReport.UseVisualStyleBackColor = false;
+            btnSalesReport.Click += btnSalesReport_Click;
             // 
             // btnSettings
             // 

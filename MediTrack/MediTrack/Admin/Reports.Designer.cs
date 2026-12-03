@@ -28,6 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             titleBar = new Panel();
             lblAdminName = new Label();
             closeButton = new Button();
@@ -37,7 +40,17 @@
             btnBack = new RoundedButton();
             lblRecordCount = new Label();
             cmbReportType = new ComboBox();
+            dtpFrom = new DateTimePicker();
+            dtpTo = new DateTimePicker();
+            cmbPeriod = new ComboBox();
+            btnGenerate = new RoundedButton();
+            dgvReport = new DataGridView();
+            label1 = new Label();
+            label2 = new Label();
+            label3 = new Label();
+            label4 = new Label();
             titleBar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvReport).BeginInit();
             SuspendLayout();
             // 
             // titleBar
@@ -153,13 +166,146 @@
             // 
             // cmbReportType
             // 
+            cmbReportType.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbReportType.DropDownWidth = 121;
+            cmbReportType.FlatStyle = FlatStyle.Flat;
             cmbReportType.FormattingEnabled = true;
-            cmbReportType.Items.AddRange(new object[] { "" });
+            cmbReportType.IntegralHeight = false;
+            cmbReportType.Items.AddRange(new object[] { "Daily Appointments", "Patient Visits" });
             cmbReportType.Location = new Point(28, 130);
             cmbReportType.Name = "cmbReportType";
             cmbReportType.Size = new Size(220, 25);
             cmbReportType.TabIndex = 27;
+            // 
+            // dtpFrom
+            // 
+            dtpFrom.Format = DateTimePickerFormat.Short;
+            dtpFrom.Location = new Point(264, 130);
+            dtpFrom.Name = "dtpFrom";
+            dtpFrom.Size = new Size(150, 25);
+            dtpFrom.TabIndex = 28;
+            // 
+            // dtpTo
+            // 
+            dtpTo.Format = DateTimePickerFormat.Short;
+            dtpTo.Location = new Point(430, 130);
+            dtpTo.Name = "dtpTo";
+            dtpTo.Size = new Size(150, 25);
+            dtpTo.TabIndex = 29;
+            // 
+            // cmbPeriod
+            // 
+            cmbPeriod.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbPeriod.DropDownWidth = 121;
+            cmbPeriod.FlatStyle = FlatStyle.Flat;
+            cmbPeriod.FormattingEnabled = true;
+            cmbPeriod.IntegralHeight = false;
+            cmbPeriod.Items.AddRange(new object[] { "Daily", "Weekly", "Monthly" });
+            cmbPeriod.Location = new Point(596, 130);
+            cmbPeriod.Name = "cmbPeriod";
+            cmbPeriod.Size = new Size(150, 25);
+            cmbPeriod.TabIndex = 30;
+            // 
+            // btnGenerate
+            // 
+            btnGenerate.BackColor = Color.SteelBlue;
+            btnGenerate.BorderColor = Color.Transparent;
+            btnGenerate.BorderRadius = 10;
+            btnGenerate.BorderSize = 0;
+            btnGenerate.Cursor = Cursors.Hand;
+            btnGenerate.FlatAppearance.BorderSize = 0;
+            btnGenerate.FlatAppearance.MouseDownBackColor = Color.FromArgb(44, 62, 80);
+            btnGenerate.FlatAppearance.MouseOverBackColor = Color.FromArgb(58, 110, 155);
+            btnGenerate.FlatStyle = FlatStyle.Flat;
+            btnGenerate.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnGenerate.ForeColor = Color.White;
+            btnGenerate.Location = new Point(988, 124);
+            btnGenerate.Name = "btnGenerate";
+            btnGenerate.Size = new Size(118, 36);
+            btnGenerate.TabIndex = 31;
+            btnGenerate.Text = "Generate";
+            btnGenerate.UseVisualStyleBackColor = false;
+            // 
+            // dgvReport
+            // 
+            dgvReport.AllowUserToAddRows = false;
+            dgvReport.AllowUserToDeleteRows = false;
+            dgvReport.AllowUserToResizeRows = false;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(245, 247, 250);
+            dgvReport.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dgvReport.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvReport.BackgroundColor = Color.White;
+            dgvReport.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvReport.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.White;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle2.ForeColor = Color.FromArgb(44, 62, 80);
+            dataGridViewCellStyle2.SelectionBackColor = Color.White;
+            dataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(44, 62, 80);
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvReport.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvReport.ColumnHeadersHeight = 34;
+            dgvReport.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle3.ForeColor = Color.Black;
+            dataGridViewCellStyle3.SelectionBackColor = Color.SteelBlue;
+            dataGridViewCellStyle3.SelectionForeColor = Color.White;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvReport.DefaultCellStyle = dataGridViewCellStyle3;
+            dgvReport.EnableHeadersVisualStyles = false;
+            dgvReport.GridColor = Color.FromArgb(225, 228, 232);
+            dgvReport.Location = new Point(28, 200);
+            dgvReport.MultiSelect = false;
+            dgvReport.Name = "dgvReport";
+            dgvReport.ReadOnly = true;
+            dgvReport.RowHeadersVisible = false;
+            dgvReport.RowTemplate.Height = 30;
+            dgvReport.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvReport.Size = new Size(1210, 400);
+            dgvReport.TabIndex = 32;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.ForeColor = Color.FromArgb(44, 62, 80);
+            label1.Location = new Point(264, 108);
+            label1.Name = "label1";
+            label1.Size = new Size(38, 17);
+            label1.TabIndex = 33;
+            label1.Text = "From";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.ForeColor = Color.FromArgb(44, 62, 80);
+            label2.Location = new Point(28, 108);
+            label2.Name = "label2";
+            label2.Size = new Size(77, 17);
+            label2.TabIndex = 34;
+            label2.Text = "Report type";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.ForeColor = Color.FromArgb(44, 62, 80);
+            label3.Location = new Point(430, 108);
+            label3.Name = "label3";
+            label3.Size = new Size(22, 17);
+            label3.TabIndex = 35;
+            label3.Text = "To";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.ForeColor = Color.FromArgb(44, 62, 80);
+            label4.Location = new Point(596, 108);
+            label4.Name = "label4";
+            label4.Size = new Size(63, 17);
+            label4.TabIndex = 36;
+            label4.Text = "Group by";
             // 
             // Reports
             // 
@@ -167,6 +313,15 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ButtonFace;
             ClientSize = new Size(1266, 684);
+            Controls.Add(label4);
+            Controls.Add(label3);
+            Controls.Add(label2);
+            Controls.Add(label1);
+            Controls.Add(dgvReport);
+            Controls.Add(btnGenerate);
+            Controls.Add(cmbPeriod);
+            Controls.Add(dtpTo);
+            Controls.Add(dtpFrom);
             Controls.Add(cmbReportType);
             Controls.Add(lblRecordCount);
             Controls.Add(btnBack);
@@ -180,6 +335,7 @@
             Text = "Reports";
             titleBar.ResumeLayout(false);
             titleBar.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvReport).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -195,5 +351,14 @@
         private RoundedButton btnBack;
         private Label lblRecordCount;
         private ComboBox cmbReportType;
+        private DateTimePicker dtpFrom;
+        private DateTimePicker dtpTo;
+        private ComboBox cmbPeriod;
+        private RoundedButton btnGenerate;
+        private DataGridView dgvReport;
+        private Label label1;
+        private Label label2;
+        private Label label3;
+        private Label label4;
     }
 }

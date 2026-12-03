@@ -122,6 +122,11 @@ namespace MediTrack
 
         }
 
+        private void btnSalesReport_Click(object sender, EventArgs e)
+        {
+            ShowFormAsDialog(new Reports(_username, _companyName, _userId, _sessionToken));
+        }
+
 
 
         /*

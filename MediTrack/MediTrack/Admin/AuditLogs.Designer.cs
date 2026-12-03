@@ -44,16 +44,16 @@
             txtSearch = new TextBox();
             btnRefresh = new RoundedButton();
             dgvLogs = new DataGridView();
-            label1 = new Label();
-            label2 = new Label();
-            label3 = new Label();
-            label4 = new Label();
-            lblRecordCount = new Label();
             colDateTime = new DataGridViewTextBoxColumn();
             colUsername = new DataGridViewTextBoxColumn();
             colAction = new DataGridViewTextBoxColumn();
             colDetails = new DataGridViewTextBoxColumn();
             colComputer = new DataGridViewTextBoxColumn();
+            label1 = new Label();
+            label2 = new Label();
+            label3 = new Label();
+            label4 = new Label();
+            lblRecordCount = new Label();
             titleBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvLogs).BeginInit();
             SuspendLayout();
@@ -256,6 +256,36 @@
             dgvLogs.Size = new Size(1210, 400);
             dgvLogs.TabIndex = 31;
             // 
+            // colDateTime
+            // 
+            colDateTime.HeaderText = "Date & Time";
+            colDateTime.Name = "colDateTime";
+            colDateTime.ReadOnly = true;
+            // 
+            // colUsername
+            // 
+            colUsername.HeaderText = "Username";
+            colUsername.Name = "colUsername";
+            colUsername.ReadOnly = true;
+            // 
+            // colAction
+            // 
+            colAction.HeaderText = "Action";
+            colAction.Name = "colAction";
+            colAction.ReadOnly = true;
+            // 
+            // colDetails
+            // 
+            colDetails.HeaderText = "Details";
+            colDetails.Name = "colDetails";
+            colDetails.ReadOnly = true;
+            // 
+            // colComputer
+            // 
+            colComputer.HeaderText = "Computer";
+            colComputer.Name = "colComputer";
+            colComputer.ReadOnly = true;
+            // 
             // label1
             // 
             label1.AutoSize = true;
@@ -305,36 +335,6 @@
             lblRecordCount.Size = new Size(64, 17);
             lblRecordCount.TabIndex = 35;
             lblRecordCount.Text = "0 records";
-            // 
-            // colDateTime
-            // 
-            colDateTime.HeaderText = "Date & Time";
-            colDateTime.Name = "colDateTime";
-            colDateTime.ReadOnly = true;
-            // 
-            // colUsername
-            // 
-            colUsername.HeaderText = "Username";
-            colUsername.Name = "colUsername";
-            colUsername.ReadOnly = true;
-            // 
-            // colAction
-            // 
-            colAction.HeaderText = "Action";
-            colAction.Name = "colAction";
-            colAction.ReadOnly = true;
-            // 
-            // colDetails
-            // 
-            colDetails.HeaderText = "Details";
-            colDetails.Name = "colDetails";
-            colDetails.ReadOnly = true;
-            // 
-            // colComputer
-            // 
-            colComputer.HeaderText = "Computer";
-            colComputer.Name = "colComputer";
-            colComputer.ReadOnly = true;
             // 
             // AuditLogs
             // 
