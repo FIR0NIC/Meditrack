@@ -29,11 +29,36 @@ namespace MediTrack
             _userId = userId;
             _sessionToken = sessionToken;
 
-            lblDoctorName.Text = $"{_username} | Cashier";
+            lblDoctorName.Text = $"{_username} | Doctor";
             titleLabel.Text = $"{_companyName}";
             SetUserContext(_username, _userId, _sessionToken);
             SetUserContext(_username, _companyId);
 
+            ShowProfile();
+
+        }
+
+        public void ShowProfile()
+        {
+            var p = ProfileStore.Get(_userId);
+            if (p == null) return;
+
+            lblDoctorName.Text = $"{(string.IsNullOrWhiteSpace(p.Name) ? _username : p.Name)} | Doctor";
+            lblSpecialization.Text = p.Specialization;
+            lblContactNo.Text = p.ContactNo;
+            lblEmail.Text = p.Email;
+        }
+        public void UpdateProfile(string doctorName, string specialization, string contactNo, string enail)
+        {
+            ProfileStore.Save(_userId, new DoctorProfile
+            {
+                Name = doctorName,
+                Specialization = specialization,
+                ContactNo = contactNo,
+                Email = enail
+            });
+
+            ShowProfile();
         }
 
         private void panel2_Paint(object sender, PaintEventArgs e)
@@ -59,10 +84,11 @@ namespace MediTrack
         private void btnEditProfile_Click(object sender, EventArgs e)
         {
             var doctorInformation = new DoctorInformation(
-                CurrentUsername,
-                CurrentCompanyName,
-                CurrentUserId,
-                CurrentSessionToken);
+                _username,
+                _companyName,
+                _userId,
+                _sessionToken,
+                this);
             doctorInformation.Show();
         }
 

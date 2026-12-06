@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             titleBar = new Panel();
+            infoCloseButton = new Button();
             closeButton = new Button();
             titleLabel = new Label();
             label1 = new Label();
@@ -46,6 +47,7 @@
             // titleBar
             // 
             titleBar.BackColor = Color.FromArgb(44, 62, 80);
+            titleBar.Controls.Add(infoCloseButton);
             titleBar.Controls.Add(closeButton);
             titleBar.Controls.Add(titleLabel);
             titleBar.Dock = DockStyle.Top;
@@ -53,6 +55,24 @@
             titleBar.Name = "titleBar";
             titleBar.Size = new Size(1267, 43);
             titleBar.TabIndex = 18;
+            // 
+            // infoCloseButton
+            // 
+            infoCloseButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            infoCloseButton.BackColor = Color.FromArgb(44, 62, 80);
+            infoCloseButton.BackgroundImageLayout = ImageLayout.None;
+            infoCloseButton.Cursor = Cursors.Hand;
+            infoCloseButton.FlatAppearance.BorderSize = 0;
+            infoCloseButton.FlatAppearance.MouseOverBackColor = Color.FromArgb(231, 76, 60);
+            infoCloseButton.FlatStyle = FlatStyle.Flat;
+            infoCloseButton.ForeColor = Color.White;
+            infoCloseButton.Location = new Point(1223, 0);
+            infoCloseButton.Name = "infoCloseButton";
+            infoCloseButton.Size = new Size(41, 43);
+            infoCloseButton.TabIndex = 18;
+            infoCloseButton.Text = " X";
+            infoCloseButton.UseVisualStyleBackColor = false;
+            infoCloseButton.Click += infoCloseButton_Click_1;
             // 
             // closeButton
             // 
@@ -86,7 +106,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(88, 110);
+            label1.Location = new Point(464, 165);
             label1.Name = "label1";
             label1.Size = new Size(62, 21);
             label1.TabIndex = 19;
@@ -96,7 +116,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.Location = new Point(62, 261);
+            label2.Location = new Point(438, 316);
             label2.Name = "label2";
             label2.Size = new Size(88, 21);
             label2.TabIndex = 20;
@@ -106,7 +126,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label3.Location = new Point(38, 188);
+            label3.Location = new Point(414, 243);
             label3.Name = "label3";
             label3.Size = new Size(112, 21);
             label3.TabIndex = 21;
@@ -116,7 +136,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label4.Location = new Point(90, 339);
+            label4.Location = new Point(466, 394);
             label4.Name = "label4";
             label4.Size = new Size(60, 21);
             label4.TabIndex = 22;
@@ -133,13 +153,14 @@
             txtDoctorName.InnerBackColor = SystemColors.InactiveCaption;
             txtDoctorName.InnerForeColor = Color.Black;
             txtDoctorName.IsPasswordField = false;
-            txtDoctorName.Location = new Point(156, 101);
+            txtDoctorName.Location = new Point(532, 156);
             txtDoctorName.Name = "txtDoctorName";
             txtDoctorName.PasswordChar = '\0';
             txtDoctorName.PlaceholderColor = Color.Black;
             txtDoctorName.PlaceholderText = "";
             txtDoctorName.Size = new Size(237, 39);
             txtDoctorName.TabIndex = 29;
+            
             // 
             // txtContactNo
             // 
@@ -152,13 +173,14 @@
             txtContactNo.InnerBackColor = SystemColors.InactiveCaption;
             txtContactNo.InnerForeColor = Color.Black;
             txtContactNo.IsPasswordField = false;
-            txtContactNo.Location = new Point(156, 179);
+            txtContactNo.Location = new Point(532, 234);
             txtContactNo.Name = "txtContactNo";
             txtContactNo.PasswordChar = '\0';
             txtContactNo.PlaceholderColor = Color.Black;
             txtContactNo.PlaceholderText = "";
             txtContactNo.Size = new Size(237, 39);
             txtContactNo.TabIndex = 30;
+            txtContactNo.TextChanged += txtContactNo_TextChanged;
             // 
             // txtSpeciality
             // 
@@ -171,13 +193,14 @@
             txtSpeciality.InnerBackColor = SystemColors.InactiveCaption;
             txtSpeciality.InnerForeColor = Color.Black;
             txtSpeciality.IsPasswordField = false;
-            txtSpeciality.Location = new Point(156, 252);
+            txtSpeciality.Location = new Point(532, 307);
             txtSpeciality.Name = "txtSpeciality";
             txtSpeciality.PasswordChar = '\0';
             txtSpeciality.PlaceholderColor = Color.Black;
             txtSpeciality.PlaceholderText = "";
             txtSpeciality.Size = new Size(237, 39);
             txtSpeciality.TabIndex = 31;
+            txtSpeciality.TextChanged += txtSpeciality_TextChanged;
             // 
             // txtEmail
             // 
@@ -190,13 +213,14 @@
             txtEmail.InnerBackColor = SystemColors.InactiveCaption;
             txtEmail.InnerForeColor = Color.Black;
             txtEmail.IsPasswordField = false;
-            txtEmail.Location = new Point(156, 330);
+            txtEmail.Location = new Point(532, 385);
             txtEmail.Name = "txtEmail";
             txtEmail.PasswordChar = '\0';
             txtEmail.PlaceholderColor = Color.Black;
             txtEmail.PlaceholderText = "";
             txtEmail.Size = new Size(237, 39);
             txtEmail.TabIndex = 32;
+            txtEmail.TextChanged += txtEmail_TextChanged;
             // 
             // btnSaveAndReturn
             // 
@@ -208,13 +232,13 @@
             btnSaveAndReturn.FlatStyle = FlatStyle.Flat;
             btnSaveAndReturn.Font = new Font("Microsoft Sans Serif", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnSaveAndReturn.ForeColor = Color.White;
-            btnSaveAndReturn.Location = new Point(188, 401);
+            btnSaveAndReturn.Location = new Point(564, 456);
             btnSaveAndReturn.Name = "btnSaveAndReturn";
             btnSaveAndReturn.Size = new Size(156, 40);
             btnSaveAndReturn.TabIndex = 33;
             btnSaveAndReturn.Text = "Save and Return";
             btnSaveAndReturn.UseVisualStyleBackColor = false;
-            btnSaveAndReturn.Click += this.btnSaveAndReturn_Click;
+            btnSaveAndReturn.Click += btnSaveAndReturn_Click;
             // 
             // DoctorInformation
             // 
@@ -256,5 +280,6 @@
         private CustomControls.CustomTextBox txtSpeciality;
         private CustomControls.CustomTextBox txtEmail;
         private RoundedButton btnSaveAndReturn;
+        private Button infoCloseButton;
     }
 }
