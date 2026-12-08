@@ -51,7 +51,7 @@ namespace MediTrack.Receptionist
             var set = fields.DeepClone().AsBsonDocument; set["updatedAt"] = DateTime.UtcNow;
             set["updatedBy"] = _username; return col.UpdateOneAsync(Eq("_id", id), new BsonDocument("$set", set));
         }
-        // fields added to every newly created patient / doctor
+        // fields added to every newly created patient
         private BsonDocument Created() => new BsonDocument { { "clinicId", ClinicId }, { "createdAt", DateTime.UtcNow }, { "createdBy", _username } };
         // keeps denormalised names on appointments + consultations in sync
         private async Task SyncNameAsync(FilterDefinition<BsonDocument> by, string field, string value)
@@ -80,7 +80,6 @@ namespace MediTrack.Receptionist
             ShowInfo($"Select a {what} first.", $"No {shortName} selected"); return null;
         }
         private static string Str(BsonDocument d, string key, string fallback = "") => d.GetValue(key, fallback).ToString();
-        private static bool IsActive(BsonDocument d) => d.GetValue("isActive", true).ToBoolean();
         private static string Fmt(BsonDocument d, string key, string format = "yyyy-MM-dd HH:mm", string fallback = "")
         {
             var v = d.GetValue(key, BsonNull.Value);
@@ -203,7 +202,8 @@ namespace MediTrack.Receptionist
                 Btn("Clear", 60, async () => { txtSearch.Clear(); await LoadPatientsAsync(); }),
                 Btn("Add Patient", 90, async () => await EditPatientAsync(null)),
                 Btn("Edit Patient", 90, async () => await EditPatientAsync(dgvInventStatus.CurrentRow?.Tag as BsonDocument)),
-                Btn("Open Consultation", 130, OpenConsultation)));
+                Btn("Open Consultation", 130, OpenConsultation),
+                Btn("Add Appointment", 130, async () => await AddAppointmentAsync())));
         }
         private void BuildConsultTab()
         {
@@ -244,15 +244,9 @@ namespace MediTrack.Receptionist
         }
         private void BuildDoctorsTab()
         {
-            dgvDoctors = MakeGrid(new DataGridView(), ("name", "Doctor", 35), ("specialty", "Specialty", 30),
-                ("phone", "Phone", 20), ("status", "Status", 15));
-            dgvDoctors.CellDoubleClick += async (s, e) => {
-                if (e.RowIndex >= 0) await EditDoctorAsync(dgvDoctors.Rows[e.RowIndex].Tag as BsonDocument);
-            };
+            dgvDoctors = MakeGrid(new DataGridView(), ("name", "Doctor", 40), ("specialty", "Specialty", 35),
+                ("phone", "Phone", 25));
             tabDoctors.Controls.Add(dgvDoctors);
-            tabDoctors.Controls.Add(Bar(Btn("Add Doctor", 100, async () => await EditDoctorAsync(null)),
-                Btn("Edit Doctor", 100, async () => await EditDoctorAsync(dgvDoctors.CurrentRow?.Tag as BsonDocument)),
-                Btn("Activate / Deactivate", 150, async () => await ToggleDoctorAsync())));
         }
         private void BuildAppointmentsTab()
         {
@@ -357,54 +351,13 @@ namespace MediTrack.Receptionist
             dgvDoctors.Rows.Clear();
             foreach (var d in docs)
             {
-                int i = dgvDoctors.Rows.Add(Str(d, "name"), Str(d, "specialty"), Str(d, "phone"), IsActive(d) ? "Active" : "Inactive");
+                int i = dgvDoctors.Rows.Add(Str(d, "name"), Str(d, "specialty"), Str(d, "phone"));
                 dgvDoctors.Rows[i].Tag = d;
             }
-            var active = docs.Where(IsActive).Select(d => Str(d, "name")).Where(n => n.Length > 0).OrderBy(n => n).ToList();
-            // appointment filter: active doctors + names already used; consultation form: active only
-            Fill(cboDoctor, active.Union(await DistinctAsync(Appointments, "doctorName")).OrderBy(n => n), true);
-            Fill(cboConsultDoctor, active, false);
-        });
-        private Task EditDoctorAsync(BsonDocument existing)
-        {
-            bool isNew = existing == null;
-            return Run(isNew ? "adding doctor" : "editing doctor", async () => {
-                var txtName = Box(isNew ? "Dr. " : Str(existing, "name"));
-                var txtSpec = Box(isNew ? "" : Str(existing, "specialty"));
-                var txtPhone = Box(isNew ? "" : Str(existing, "phone"));
-                var chkActive = new CheckBox { Text = "Active", Checked = isNew || IsActive(existing) };
-                bool ok = Prompt(isNew ? "Add Doctor" : "Edit Doctor", () => {
-                    var name = txtName.Text.Trim();
-                    if (name.Length == 0) return "Doctor name is required.";
-                    return Exists(Doctors, "name", name, existing) ? "A doctor with that name already exists." : null;
-                }, ("Name", txtName), ("Specialty", txtSpec), ("Phone", txtPhone), ("Status", chkActive));
-                if (!ok) return;
-                var fields = new BsonDocument {
-                    { "name", txtName.Text.Trim() }, { "specialty", txtSpec.Text.Trim() },
-                    { "phone", txtPhone.Text.Trim() }, { "isActive", chkActive.Checked }
-                };
-                if (isNew)
-                {
-                    fields.AddRange(Created());
-                    await Doctors.InsertOneAsync(fields);
-                }
-                else
-                {
-                    await UpdateByIdAsync(Doctors, existing["_id"], fields);
-                    // appointments / consultations store the doctor's name, so rename there too
-                    var oldName = Str(existing, "name");
-                    var newName = fields["name"].AsString;
-                    if (oldName != newName) await SyncNameAsync(Eq("doctorName", oldName), "doctorName", newName);
-                }
-                await LoadDoctorsAsync();
-                await LoadAppointmentsAsync();
-            });
-        }
-        private Task ToggleDoctorAsync() => Run("updating doctor", async () => {
-            var d = Pick(dgvDoctors, "doctor", "doctor");
-            if (d == null) return;
-            await UpdateByIdAsync(Doctors, d["_id"], new BsonDocument("isActive", !IsActive(d)));
-            await LoadDoctorsAsync();
+            var names = docs.Select(d => Str(d, "name")).Where(n => n.Length > 0).ToList();
+            // appointment filter: all doctors + names already used; consultation form: all doctors
+            Fill(cboDoctor, names.Union(await DistinctAsync(Appointments, "doctorName")).OrderBy(n => n), true);
+            Fill(cboConsultDoctor, names, false);
         });
         // suggestions come from what has actually been entered
         private Task LoadStatusesAsync() => Run("loading statuses", async () => {
@@ -511,6 +464,43 @@ namespace MediTrack.Receptionist
         }
 
         // --------- Appointments ----------
+        private Task AddAppointmentAsync() => Run("adding appointment", async () => {
+            var patient = Pick(dgvInventStatus, "patient", "patient");
+            if (patient == null) return;
+
+            // active doctor accounts that are not marked Unavailable
+            var doctors = await Col("users")
+                .Find(F.And(Eq("role", "Doctor"), F.Ne("isActive", false), F.Ne("availability", "Unavailable")))
+                .Sort(S.Ascending("fullName")).ToListAsync();
+            if (doctors.Count == 0) { ShowInfo("No doctors are available right now.", "No doctor"); return; }
+
+            var cbo = Combo(ComboBoxStyle.DropDownList);
+            foreach (var d in doctors)
+                cbo.Items.Add($"{Str(d, "fullName")} ({Str(d, "username")})");
+            cbo.SelectedIndex = 0;
+
+            var dtp = new DateTimePicker { Format = DateTimePickerFormat.Custom, CustomFormat = "yyyy-MM-dd HH:mm" };
+
+            if (!Prompt("Add Appointment", null, ("Doctor", cbo), ("Date / Time", dtp))) return;
+
+            var doctor = doctors[cbo.SelectedIndex];
+            await Appointments.InsertOneAsync(new BsonDocument {
+                { "clinicId", ClinicId },
+                { "patientId", patient["_id"] },
+                { "patientName", Str(patient, "fullName") },
+                { "doctorId", doctor["_id"] },
+                { "doctorName", Str(doctor, "fullName") },
+                { "appointmentDate", dtp.Value.ToUniversalTime() },
+                { "status", "Scheduled" },
+                { "createdAt", DateTime.UtcNow },
+                { "createdBy", _username }
+            });
+
+            await LoadDoctorsAsync();      // refreshes the doctor filter
+            await LoadStatusesAsync();
+            await LoadAppointmentsAsync();
+            ShowInfo("Appointment added.", "Success");
+        });
         private Task LoadAppointmentsAsync() => Run("loading appointments", async () => {
             var filters = new List<FilterDefinition<BsonDocument>>();
             if (dtFrom.Checked) filters.Add(F.Gte("appointmentDate", dtFrom.Value.Date.ToUniversalTime()));
