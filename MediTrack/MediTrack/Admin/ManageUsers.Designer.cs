@@ -70,7 +70,6 @@
             txtSearch = new CustomControls.CustomTextBox();
             label12 = new Label();
             btnBack = new RoundedButton();
-            checkedListBox1 = new CheckedListBox();
             titleBar.SuspendLayout();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvUsers).BeginInit();
@@ -198,7 +197,6 @@
             // panel1
             // 
             panel1.BackColor = SystemColors.ControlLight;
-            panel1.Controls.Add(checkedListBox1);
             panel1.Controls.Add(label2);
             panel1.Controls.Add(lblPasswordStrength);
             panel1.Controls.Add(label1);
@@ -639,14 +637,6 @@
             btnBack.UseVisualStyleBackColor = false;
             btnBack.Click += btnBack_Click;
             // 
-            // checkedListBox1
-            // 
-            checkedListBox1.FormattingEnabled = true;
-            checkedListBox1.Location = new Point(958, 125);
-            checkedListBox1.Name = "checkedListBox1";
-            checkedListBox1.Size = new Size(120, 94);
-            checkedListBox1.TabIndex = 60;
-            // 
             // ManageUsers
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -712,6 +702,5 @@
         private CustomControls.CustomTextBox txtSearch;
         private Label label12;
         private RoundedButton btnBack;
-        private CheckedListBox checkedListBox1;
     }
 }

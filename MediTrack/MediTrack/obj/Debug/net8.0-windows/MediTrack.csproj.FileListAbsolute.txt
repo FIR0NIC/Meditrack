@@ -312,3 +312,4 @@ E:\Meditrack\MediTrack\MediTrack\obj\Debug\net8.0-windows\MediTrack.pdb
 E:\Meditrack\MediTrack\MediTrack\obj\Debug\net8.0-windows\MediTrack.genruntimeconfig.cache
 E:\Meditrack\MediTrack\MediTrack\obj\Debug\net8.0-windows\ref\MediTrack.dll
 E:\Meditrack\MediTrack\MediTrack\obj\Debug\net8.0-windows\MediTrack.DoctorInformation.resources
+E:\Meditrack\MediTrack\MediTrack\obj\Debug\net8.0-windows\MediTrack.Doctor.DoctorDiagnosis.resources

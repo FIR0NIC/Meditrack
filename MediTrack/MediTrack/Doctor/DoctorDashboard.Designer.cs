@@ -327,7 +327,7 @@
             dgvPatientRecords.RowsDefaultCellStyle = dataGridViewCellStyle4;
             dgvPatientRecords.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvPatientRecords.Size = new Size(1183, 456);
-            dgvPatientRecords.TabIndex = 58;
+            dgvPatientRecords.TabIndex = 58;           
             // 
             // btnEditProfile
             // 
