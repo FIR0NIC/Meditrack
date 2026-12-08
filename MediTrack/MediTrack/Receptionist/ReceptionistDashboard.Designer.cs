@@ -28,17 +28,15 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ReceptionistDashboard));
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ReceptionistDashboard));
             titleBar = new Panel();
             lblInventoryName = new Label();
             closeButton = new Button();
             titleLabel = new Label();
-            btnManageStocks = new RoundedButton();
-            btnManageProducts = new RoundedButton();
             dgvInventStatus = new DataGridView();
             btnLogOut = new RoundedButton();
             btnRefresh = new RoundedButton();
@@ -93,49 +91,9 @@
             titleLabel.ForeColor = Color.White;
             titleLabel.Location = new Point(12, 12);
             titleLabel.Name = "titleLabel";
-            titleLabel.Size = new Size(100, 21);
+            titleLabel.Size = new Size(148, 21);
             titleLabel.TabIndex = 0;
             titleLabel.Text = "MediTrack System";
-            // 
-            // btnManageStocks
-            // 
-            btnManageStocks.BackColor = Color.SteelBlue;
-            btnManageStocks.BorderColor = Color.Transparent;
-            btnManageStocks.BorderRadius = 20;
-            btnManageStocks.BorderSize = 0;
-            btnManageStocks.FlatAppearance.BorderSize = 0;
-            btnManageStocks.FlatStyle = FlatStyle.Flat;
-            btnManageStocks.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnManageStocks.ForeColor = Color.White;
-            btnManageStocks.Image = (Image)resources.GetObject("btnManageStocks.Image");
-            btnManageStocks.Location = new Point(487, 449);
-            btnManageStocks.Name = "btnManageStocks";
-            btnManageStocks.Size = new Size(180, 180);
-            btnManageStocks.TabIndex = 56;
-            btnManageStocks.Text = "INVENTORY ";
-            btnManageStocks.TextAlign = ContentAlignment.BottomCenter;
-            btnManageStocks.UseVisualStyleBackColor = false;
-            //btnManageStocks.Click += btnManageStocks_Click;
-            // 
-            // btnManageProducts
-            // 
-            btnManageProducts.BackColor = Color.SteelBlue;
-            btnManageProducts.BorderColor = Color.Transparent;
-            btnManageProducts.BorderRadius = 20;
-            btnManageProducts.BorderSize = 0;
-            btnManageProducts.FlatAppearance.BorderSize = 0;
-            btnManageProducts.FlatStyle = FlatStyle.Flat;
-            btnManageProducts.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnManageProducts.ForeColor = Color.White;
-            btnManageProducts.Image = (Image)resources.GetObject("btnManageProducts.Image");
-            btnManageProducts.Location = new Point(264, 449);
-            btnManageProducts.Name = "btnManageProducts";
-            btnManageProducts.Size = new Size(180, 180);
-            btnManageProducts.TabIndex = 55;
-            btnManageProducts.Text = "PRODUCTS";
-            btnManageProducts.TextAlign = ContentAlignment.BottomCenter;
-            btnManageProducts.UseVisualStyleBackColor = false;
-            //btnManageProducts.Click += btnManageProducts_Click;
             // 
             // dgvInventStatus
             // 
@@ -182,7 +140,7 @@
             dataGridViewCellStyle4.SelectionForeColor = Color.FromArgb(33, 37, 41);
             dgvInventStatus.RowsDefaultCellStyle = dataGridViewCellStyle4;
             dgvInventStatus.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvInventStatus.Size = new Size(858, 269);
+            dgvInventStatus.Size = new Size(858, 463);
             dgvInventStatus.TabIndex = 58;
             // 
             // btnLogOut
@@ -226,15 +184,15 @@
             // 
             label12.AutoSize = true;
             label12.BackColor = Color.LightSteelBlue;
-            label12.Font = new Font("Century Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label12.Font = new Font("Century Gothic", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label12.ForeColor = Color.Black;
             label12.Location = new Point(24, 87);
             label12.Name = "label12";
-            label12.Size = new Size(162, 19);
+            label12.Size = new Size(179, 32);
             label12.TabIndex = 62;
-            label12.Text = "INVENTORY PREVIEW";
+            label12.Text = "PATIENT LOG";
             // 
-            // InventoryManagerDashboard
+            // ReceptionistDashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -243,12 +201,10 @@
             Controls.Add(btnRefresh);
             Controls.Add(btnLogOut);
             Controls.Add(dgvInventStatus);
-            Controls.Add(btnManageStocks);
-            Controls.Add(btnManageProducts);
             Controls.Add(titleBar);
             FormBorderStyle = FormBorderStyle.None;
             Icon = (Icon)resources.GetObject("$this.Icon");
-            Name = "InventoryManagerDashboard";
+            Name = "ReceptionistDashboard";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "InventoryManagerDashboard";
             titleBar.ResumeLayout(false);
@@ -264,8 +220,6 @@
         private Label lblInventoryName;
         private Button closeButton;
         private Label titleLabel;
-        private RoundedButton btnManageStocks;
-        private RoundedButton btnManageProducts;
         private DataGridView dgvInventStatus;
         private RoundedButton btnLogOut;
         private RoundedButton btnRefresh;
