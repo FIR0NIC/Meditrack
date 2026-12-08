@@ -85,22 +85,22 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Font = new Font("Century Gothic", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label4.Font = new Font("Microsoft Sans Serif", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label4.ForeColor = Color.SteelBlue;
             label4.Location = new Point(146, 238);
             label4.Name = "label4";
-            label4.Size = new Size(382, 38);
+            label4.Size = new Size(374, 37);
             label4.TabIndex = 19;
             label4.Text = "Welcome to MediTrack!";
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Century Gothic", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.Font = new Font("Microsoft Sans Serif", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.Black;
             label1.Location = new Point(236, 286);
             label1.Name = "label1";
-            label1.Size = new Size(200, 24);
+            label1.Size = new Size(204, 25);
             label1.TabIndex = 20;
             label1.Text = "Let's set things up...";
             // 
@@ -112,7 +112,7 @@
             btnNewUser.BorderSize = 0;
             btnNewUser.FlatAppearance.BorderSize = 0;
             btnNewUser.FlatStyle = FlatStyle.Flat;
-            btnNewUser.Font = new Font("Dubai", 13.75F, FontStyle.Bold);
+            btnNewUser.Font = new Font("Microsoft Sans Serif", 13.75F, FontStyle.Bold);
             btnNewUser.ForeColor = Color.White;
             btnNewUser.Location = new Point(210, 344);
             btnNewUser.Name = "btnNewUser";
@@ -130,7 +130,7 @@
             btnOldUser.BorderSize = 0;
             btnOldUser.FlatAppearance.BorderSize = 0;
             btnOldUser.FlatStyle = FlatStyle.Flat;
-            btnOldUser.Font = new Font("Dubai", 13.75F, FontStyle.Bold);
+            btnOldUser.Font = new Font("Microsoft Sans Serif", 13.75F, FontStyle.Bold);
             btnOldUser.ForeColor = Color.White;
             btnOldUser.Location = new Point(210, 407);
             btnOldUser.Name = "btnOldUser";
@@ -154,32 +154,31 @@
             // label8
             // 
             label8.AutoSize = true;
-            label8.Font = new Font("Century Gothic", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label8.Font = new Font("Microsoft Sans Serif", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label8.ForeColor = Color.Black;
             label8.Location = new Point(283, 533);
             label8.Name = "label8";
-            label8.Size = new Size(103, 17);
+            label8.Size = new Size(96, 16);
             label8.TabIndex = 26;
             label8.Text = "Developed by ";
             // 
             // label5
             // 
             label5.AutoSize = true;
-            label5.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label5.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label5.ForeColor = Color.Black;
             label5.Location = new Point(283, 550);
             label5.Name = "label5";
-            label5.Size = new Size(84, 21);
+            label5.Size = new Size(75, 20);
             label5.TabIndex = 25;
             label5.Text = "MedTech";
             // 
             // pictureBox1
             // 
-            pictureBox1.BackgroundImageLayout = ImageLayout.None;
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(258, 66);
+            pictureBox1.Location = new Point(155, 0);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(162, 153);
+            pictureBox1.Size = new Size(365, 326);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 27;
             pictureBox1.TabStop = false;
@@ -189,7 +188,6 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(682, 594);
-            Controls.Add(pictureBox1);
             Controls.Add(label8);
             Controls.Add(label5);
             Controls.Add(chckDontShow);
@@ -198,6 +196,7 @@
             Controls.Add(label1);
             Controls.Add(label4);
             Controls.Add(titleBar);
+            Controls.Add(pictureBox1);
             FormBorderStyle = FormBorderStyle.None;
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "WelcomeFrm";

@@ -53,15 +53,16 @@
             titleBar.Name = "titleBar";
             titleBar.Size = new Size(1264, 48);
             titleBar.TabIndex = 17;
+            titleBar.Paint += titleBar_Paint;
             // 
             // lblAdminName
             // 
             lblAdminName.AutoSize = true;
-            lblAdminName.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblAdminName.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblAdminName.ForeColor = Color.White;
             lblAdminName.Location = new Point(1012, 12);
             lblAdminName.Name = "lblAdminName";
-            lblAdminName.Size = new Size(179, 21);
+            lblAdminName.Size = new Size(152, 20);
             lblAdminName.TabIndex = 21;
             lblAdminName.Text = "adminName | Admin";
             // 
@@ -100,7 +101,7 @@
             btnLogOut.BorderSize = 0;
             btnLogOut.FlatAppearance.BorderSize = 0;
             btnLogOut.FlatStyle = FlatStyle.Flat;
-            btnLogOut.Font = new Font("Dubai", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnLogOut.Font = new Font("Microsoft Sans Serif", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnLogOut.ForeColor = Color.White;
             btnLogOut.Location = new Point(26, 622);
             btnLogOut.Name = "btnLogOut";
@@ -146,9 +147,10 @@
             btnSalesReport.Name = "btnSalesReport";
             btnSalesReport.Size = new Size(180, 180);
             btnSalesReport.TabIndex = 58;
-            btnSalesReport.Text = "SALES REPORTS";
+            btnSalesReport.Text = "REPORTS";
             btnSalesReport.TextAlign = ContentAlignment.BottomCenter;
             btnSalesReport.UseVisualStyleBackColor = false;
+            btnSalesReport.Click += btnSalesReport_Click;
             // 
             // btnSettings
             // 
@@ -183,18 +185,19 @@
             btnAudit.Name = "btnAudit";
             btnAudit.Size = new Size(180, 180);
             btnAudit.TabIndex = 60;
-            btnAudit.Text = "EMPLOYEE LOGS";
+            btnAudit.Text = "AUDIT LOGS";
             btnAudit.TextAlign = ContentAlignment.BottomCenter;
             btnAudit.UseVisualStyleBackColor = false;
+            btnAudit.Click += btnAudit_Click;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Century Gothic", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.Font = new Font("Microsoft Sans Serif", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.Black;
             label1.Location = new Point(418, 642);
             label1.Name = "label1";
-            label1.Size = new Size(426, 17);
+            label1.Size = new Size(393, 16);
             label1.TabIndex = 62;
             label1.Text = "TIP: Press H to show  shortcut keys or Hover on top of the buttons!";
             // 
