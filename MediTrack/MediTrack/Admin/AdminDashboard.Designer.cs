@@ -188,6 +188,7 @@
             btnAudit.Text = "AUDIT LOGS";
             btnAudit.TextAlign = ContentAlignment.BottomCenter;
             btnAudit.UseVisualStyleBackColor = false;
+            btnAudit.Click += btnAudit_Click;
             // 
             // label1
             // 

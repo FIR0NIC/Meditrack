@@ -127,6 +127,12 @@ namespace MediTrack
             ShowFormAsDialog(new Reports(_username, _companyName, _userId, _sessionToken));
         }
 
+        private void btnAudit_Click(object sender, EventArgs e)
+        {
+           
+            ShowFormAsDialog(new AuditLogs(_username, _companyName, _userId, _sessionToken));
+        }
+
 
 
         /*
