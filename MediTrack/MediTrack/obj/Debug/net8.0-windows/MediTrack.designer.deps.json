@@ -10,7 +10,8 @@
         "runtime": {
           "lib/net6.0/BouncyCastle.Cryptography.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.6.2.46322"
+            "fileVersion": "2.6.2.46322",
+            "localPath": "BouncyCastle.Cryptography.dll"
           }
         }
       },
@@ -18,7 +19,8 @@
         "runtime": {
           "lib/net8.0/DnsClient.dll": {
             "assemblyVersion": "1.8.0.0",
-            "fileVersion": "1.8.0.0"
+            "fileVersion": "1.8.0.0",
+            "localPath": "DnsClient.dll"
           }
         }
       },
@@ -33,7 +35,8 @@
         "runtime": {
           "lib/net8.0/EPPlus.dll": {
             "assemblyVersion": "8.5.3.0",
-            "fileVersion": "8.5.3.0"
+            "fileVersion": "8.5.3.0",
+            "localPath": "EPPlus.dll"
           }
         }
       },
@@ -41,7 +44,8 @@
         "runtime": {
           "lib/net8.0/EPPlus.Interfaces.dll": {
             "assemblyVersion": "8.4.0.0",
-            "fileVersion": "8.4.0.0"
+            "fileVersion": "8.4.0.0",
+            "localPath": "EPPlus.Interfaces.dll"
           }
         }
       },
@@ -49,7 +53,8 @@
         "runtime": {
           "lib/net5.0/Google.Protobuf.dll": {
             "assemblyVersion": "3.32.0.0",
-            "fileVersion": "3.32.0.0"
+            "fileVersion": "3.32.0.0",
+            "localPath": "Google.Protobuf.dll"
           }
         }
       },
@@ -60,7 +65,8 @@
         "runtime": {
           "lib/net7.0-windows7.0/Guna.UI2.dll": {
             "assemblyVersion": "2.0.4.7",
-            "fileVersion": "2.0.4.7"
+            "fileVersion": "2.0.4.7",
+            "localPath": "Guna.UI2.dll"
           }
         }
       },
@@ -72,7 +78,8 @@
         "runtime": {
           "lib/net8.0/HarfBuzzSharp.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "8.3.1.1"
+            "fileVersion": "8.3.1.1",
+            "localPath": "HarfBuzzSharp.dll"
           }
         }
       },
@@ -81,7 +88,8 @@
           "runtimes/osx/native/libHarfBuzzSharp.dylib": {
             "rid": "osx",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/osx/native/libHarfBuzzSharp.dylib"
           }
         }
       },
@@ -90,17 +98,20 @@
           "runtimes/win-arm64/native/libHarfBuzzSharp.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-arm64/native/libHarfBuzzSharp.dll"
           },
           "runtimes/win-x64/native/libHarfBuzzSharp.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x64/native/libHarfBuzzSharp.dll"
           },
           "runtimes/win-x86/native/libHarfBuzzSharp.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x86/native/libHarfBuzzSharp.dll"
           }
         }
       },
@@ -108,7 +119,8 @@
         "runtime": {
           "lib/net6.0/K4os.Compression.LZ4.dll": {
             "assemblyVersion": "1.3.8.0",
-            "fileVersion": "1.3.8.0"
+            "fileVersion": "1.3.8.0",
+            "localPath": "K4os.Compression.LZ4.dll"
           }
         }
       },
@@ -121,7 +133,8 @@
         "runtime": {
           "lib/net6.0/K4os.Compression.LZ4.Streams.dll": {
             "assemblyVersion": "1.3.8.0",
-            "fileVersion": "1.3.8.0"
+            "fileVersion": "1.3.8.0",
+            "localPath": "K4os.Compression.LZ4.Streams.dll"
           }
         }
       },
@@ -129,7 +142,8 @@
         "runtime": {
           "lib/net6.0/K4os.Hash.xxHash.dll": {
             "assemblyVersion": "1.0.8.0",
-            "fileVersion": "1.0.8.0"
+            "fileVersion": "1.0.8.0",
+            "localPath": "K4os.Hash.xxHash.dll"
           }
         }
       },
@@ -137,7 +151,8 @@
         "runtime": {
           "lib/net8.0-windows7.0/LiveChartsCore.dll": {
             "assemblyVersion": "2.0.2.0",
-            "fileVersion": "2.0.2.0"
+            "fileVersion": "2.0.2.0",
+            "localPath": "LiveChartsCore.dll"
           }
         }
       },
@@ -150,7 +165,8 @@
         "runtime": {
           "lib/net8.0-windows7.0/LiveChartsCore.SkiaSharpView.dll": {
             "assemblyVersion": "2.0.2.0",
-            "fileVersion": "2.0.2.0"
+            "fileVersion": "2.0.2.0",
+            "localPath": "LiveChartsCore.SkiaSharpView.dll"
           }
         }
       },
@@ -164,7 +180,8 @@
         "runtime": {
           "lib/net8.0-windows7.0/LiveChartsCore.SkiaSharpView.WinForms.dll": {
             "assemblyVersion": "2.0.2.0",
-            "fileVersion": "2.0.2.0"
+            "fileVersion": "2.0.2.0",
+            "localPath": "LiveChartsCore.SkiaSharpView.WinForms.dll"
           }
         }
       },
@@ -176,7 +193,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Configuration.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "Microsoft.Extensions.Configuration.dll"
           }
         }
       },
@@ -187,7 +205,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Configuration.Abstractions.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "Microsoft.Extensions.Configuration.Abstractions.dll"
           }
         }
       },
@@ -202,7 +221,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Configuration.FileExtensions.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.724.31311"
+            "fileVersion": "8.0.724.31311",
+            "localPath": "Microsoft.Extensions.Configuration.FileExtensions.dll"
           }
         }
       },
@@ -216,7 +236,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Configuration.Json.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "fileVersion": "8.0.1024.46610",
+            "localPath": "Microsoft.Extensions.Configuration.Json.dll"
           }
         }
       },
@@ -224,7 +245,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "Microsoft.Extensions.DependencyInjection.Abstractions.dll"
           }
         }
       },
@@ -235,7 +257,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.FileProviders.Abstractions.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "Microsoft.Extensions.FileProviders.Abstractions.dll"
           }
         }
       },
@@ -248,7 +271,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.FileProviders.Physical.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "Microsoft.Extensions.FileProviders.Physical.dll"
           }
         }
       },
@@ -256,7 +280,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.FileSystemGlobbing.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "Microsoft.Extensions.FileSystemGlobbing.dll"
           }
         }
       },
@@ -267,7 +292,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Logging.Abstractions.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "Microsoft.Extensions.Logging.Abstractions.dll"
           }
         }
       },
@@ -275,7 +301,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Primitives.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "Microsoft.Extensions.Primitives.dll"
           }
         }
       },
@@ -283,7 +310,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.IdentityModel.Abstractions.dll": {
             "assemblyVersion": "7.5.1.0",
-            "fileVersion": "7.5.1.50405"
+            "fileVersion": "7.5.1.50405",
+            "localPath": "Microsoft.IdentityModel.Abstractions.dll"
           }
         }
       },
@@ -294,7 +322,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll": {
             "assemblyVersion": "7.5.1.0",
-            "fileVersion": "7.5.1.50405"
+            "fileVersion": "7.5.1.50405",
+            "localPath": "Microsoft.IdentityModel.JsonWebTokens.dll"
           }
         }
       },
@@ -305,7 +334,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.IdentityModel.Logging.dll": {
             "assemblyVersion": "7.5.1.0",
-            "fileVersion": "7.5.1.50405"
+            "fileVersion": "7.5.1.50405",
+            "localPath": "Microsoft.IdentityModel.Logging.dll"
           }
         }
       },
@@ -316,7 +346,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.IdentityModel.Tokens.dll": {
             "assemblyVersion": "7.5.1.0",
-            "fileVersion": "7.5.1.50405"
+            "fileVersion": "7.5.1.50405",
+            "localPath": "Microsoft.IdentityModel.Tokens.dll"
           }
         }
       },
@@ -324,7 +355,8 @@
         "runtime": {
           "lib/net6.0/Microsoft.IO.RecyclableMemoryStream.dll": {
             "assemblyVersion": "3.0.1.0",
-            "fileVersion": "3.0.1.0"
+            "fileVersion": "3.0.1.0",
+            "localPath": "Microsoft.IO.RecyclableMemoryStream.dll"
           }
         }
       },
@@ -332,7 +364,8 @@
         "runtime": {
           "lib/netstandard2.0/MimeMapping.dll": {
             "assemblyVersion": "3.0.0.0",
-            "fileVersion": "3.0.1.0"
+            "fileVersion": "3.0.1.0",
+            "localPath": "MimeMapping.dll"
           }
         }
       },
@@ -343,7 +376,8 @@
         "runtime": {
           "lib/net6.0/MongoDB.Bson.dll": {
             "assemblyVersion": "3.13.0.0",
-            "fileVersion": "3.13.0.0"
+            "fileVersion": "3.13.0.0",
+            "localPath": "MongoDB.Bson.dll"
           }
         }
       },
@@ -359,7 +393,8 @@
         "runtime": {
           "lib/net6.0/MongoDB.Driver.dll": {
             "assemblyVersion": "3.13.0.0",
-            "fileVersion": "3.13.0.0"
+            "fileVersion": "3.13.0.0",
+            "localPath": "MongoDB.Driver.dll"
           }
         }
       },
@@ -375,34 +410,40 @@
         "runtime": {
           "lib/net8.0/MySql.Data.dll": {
             "assemblyVersion": "9.6.0.0",
-            "fileVersion": "9.6.0.0"
+            "fileVersion": "9.6.0.0",
+            "localPath": "MySql.Data.dll"
           }
         },
         "runtimeTargets": {
           "runtimes/win-x64/native/comerr64.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "4.3.0.1"
+            "fileVersion": "4.3.0.1",
+            "localPath": "runtimes/win-x64/native/comerr64.dll"
           },
           "runtimes/win-x64/native/gssapi64.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "4.3.0.1"
+            "fileVersion": "4.3.0.1",
+            "localPath": "runtimes/win-x64/native/gssapi64.dll"
           },
           "runtimes/win-x64/native/k5sprt64.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "4.3.0.1"
+            "fileVersion": "4.3.0.1",
+            "localPath": "runtimes/win-x64/native/k5sprt64.dll"
           },
           "runtimes/win-x64/native/krb5_64.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "4.3.0.1"
+            "fileVersion": "4.3.0.1",
+            "localPath": "runtimes/win-x64/native/krb5_64.dll"
           },
           "runtimes/win-x64/native/krbcc64.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "4.3.0.1"
+            "fileVersion": "4.3.0.1",
+            "localPath": "runtimes/win-x64/native/krbcc64.dll"
           }
         }
       },
@@ -410,7 +451,8 @@
         "runtime": {
           "lib/net6.0/Newtonsoft.Json.dll": {
             "assemblyVersion": "13.0.0.0",
-            "fileVersion": "13.0.3.27908"
+            "fileVersion": "13.0.3.27908",
+            "localPath": "Newtonsoft.Json.dll"
           }
         }
       },
@@ -422,7 +464,8 @@
         "runtime": {
           "lib/net8.0/Npgsql.dll": {
             "assemblyVersion": "10.0.1.0",
-            "fileVersion": "10.0.1.0"
+            "fileVersion": "10.0.1.0",
+            "localPath": "Npgsql.dll"
           }
         }
       },
@@ -430,7 +473,8 @@
         "runtime": {
           "lib/net20/OpenTK.dll": {
             "assemblyVersion": "3.1.0.0",
-            "fileVersion": "3.1.0.0"
+            "fileVersion": "3.1.0.0",
+            "localPath": "OpenTK.dll"
           }
         }
       },
@@ -441,7 +485,8 @@
         "runtime": {
           "lib/net20/OpenTK.GLControl.dll": {
             "assemblyVersion": "3.1.0.0",
-            "fileVersion": "3.1.0.0"
+            "fileVersion": "3.1.0.0",
+            "localPath": "OpenTK.GLControl.dll"
           }
         }
       },
@@ -449,7 +494,8 @@
         "runtime": {
           "lib/net8.0/SharpCompress.dll": {
             "assemblyVersion": "0.48.1.0",
-            "fileVersion": "0.48.1.0"
+            "fileVersion": "0.48.1.0",
+            "localPath": "SharpCompress.dll"
           }
         }
       },
@@ -461,7 +507,8 @@
         "runtime": {
           "lib/net8.0/SkiaSharp.dll": {
             "assemblyVersion": "3.119.0.0",
-            "fileVersion": "3.119.0.0"
+            "fileVersion": "3.119.0.0",
+            "localPath": "SkiaSharp.dll"
           }
         }
       },
@@ -473,7 +520,8 @@
         "runtime": {
           "lib/net8.0/SkiaSharp.HarfBuzz.dll": {
             "assemblyVersion": "3.119.0.0",
-            "fileVersion": "3.119.0.0"
+            "fileVersion": "3.119.0.0",
+            "localPath": "SkiaSharp.HarfBuzz.dll"
           }
         }
       },
@@ -482,7 +530,8 @@
           "runtimes/osx/native/libSkiaSharp.dylib": {
             "rid": "osx",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/osx/native/libSkiaSharp.dylib"
           }
         }
       },
@@ -491,32 +540,38 @@
           "runtimes/win-arm64/native/libSkiaSharp.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-arm64/native/libSkiaSharp.dll"
           },
           "runtimes/win-arm64/native/libSkiaSharp.pdb": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-arm64/native/libSkiaSharp.pdb"
           },
           "runtimes/win-x64/native/libSkiaSharp.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x64/native/libSkiaSharp.dll"
           },
           "runtimes/win-x64/native/libSkiaSharp.pdb": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x64/native/libSkiaSharp.pdb"
           },
           "runtimes/win-x86/native/libSkiaSharp.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x86/native/libSkiaSharp.dll"
           },
           "runtimes/win-x86/native/libSkiaSharp.pdb": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win-x86/native/libSkiaSharp.pdb"
           }
         }
       },
@@ -527,7 +582,8 @@
         "runtime": {
           "lib/net8.0/SkiaSharp.Views.Desktop.Common.dll": {
             "assemblyVersion": "3.119.0.0",
-            "fileVersion": "3.119.0.0"
+            "fileVersion": "3.119.0.0",
+            "localPath": "SkiaSharp.Views.Desktop.Common.dll"
           }
         }
       },
@@ -541,7 +597,8 @@
         "runtime": {
           "lib/net462/SkiaSharp.Views.WindowsForms.dll": {
             "assemblyVersion": "3.119.0.0",
-            "fileVersion": "3.119.0.0"
+            "fileVersion": "3.119.0.0",
+            "localPath": "SkiaSharp.Views.WindowsForms.dll"
           }
         }
       },
@@ -549,7 +606,8 @@
         "runtime": {
           "lib/net8.0/Snappier.dll": {
             "assemblyVersion": "1.3.1.0",
-            "fileVersion": "1.3.1.0"
+            "fileVersion": "1.3.1.0",
+            "localPath": "Snappier.dll"
           }
         }
       },
@@ -566,7 +624,8 @@
         "runtime": {
           "lib/netstandard2.1/Supabase.dll": {
             "assemblyVersion": "1.1.1.0",
-            "fileVersion": "1.1.1.0"
+            "fileVersion": "1.1.1.0",
+            "localPath": "Supabase.dll"
           }
         }
       },
@@ -574,7 +633,8 @@
         "runtime": {
           "lib/netstandard2.0/Supabase.Core.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
+            "fileVersion": "1.0.0.0",
+            "localPath": "Supabase.Core.dll"
           }
         }
       },
@@ -586,7 +646,8 @@
         "runtime": {
           "lib/netstandard2.0/Supabase.Functions.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.0.0.0"
+            "fileVersion": "2.0.0.0",
+            "localPath": "Supabase.Functions.dll"
           }
         }
       },
@@ -599,7 +660,8 @@
         "runtime": {
           "lib/netstandard2.1/Supabase.Gotrue.dll": {
             "assemblyVersion": "6.0.3.0",
-            "fileVersion": "6.0.3.0"
+            "fileVersion": "6.0.3.0",
+            "localPath": "Supabase.Gotrue.dll"
           }
         }
       },
@@ -611,7 +673,8 @@
         "runtime": {
           "lib/netstandard2.0/Supabase.Postgrest.dll": {
             "assemblyVersion": "4.0.3.0",
-            "fileVersion": "4.0.3.0"
+            "fileVersion": "4.0.3.0",
+            "localPath": "Supabase.Postgrest.dll"
           }
         }
       },
@@ -625,7 +688,8 @@
         "runtime": {
           "lib/netstandard2.1/Supabase.Realtime.dll": {
             "assemblyVersion": "7.0.2.0",
-            "fileVersion": "7.0.2.0"
+            "fileVersion": "7.0.2.0",
+            "localPath": "Supabase.Realtime.dll"
           }
         }
       },
@@ -638,7 +702,8 @@
         "runtime": {
           "lib/netstandard2.0/Supabase.Storage.dll": {
             "assemblyVersion": "2.0.2.0",
-            "fileVersion": "2.0.2.0"
+            "fileVersion": "2.0.2.0",
+            "localPath": "Supabase.Storage.dll"
           }
         }
       },
@@ -646,7 +711,8 @@
         "runtime": {
           "lib/net7.0/System.CodeDom.dll": {
             "assemblyVersion": "7.0.0.0",
-            "fileVersion": "7.0.22.51805"
+            "fileVersion": "7.0.22.51805",
+            "localPath": "System.CodeDom.dll"
           }
         }
       },
@@ -658,7 +724,8 @@
         "runtime": {
           "lib/net8.0/System.Configuration.ConfigurationManager.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "System.Configuration.ConfigurationManager.dll"
           }
         }
       },
@@ -666,7 +733,8 @@
         "runtime": {
           "lib/net8.0/System.Diagnostics.DiagnosticSource.dll": {
             "assemblyVersion": "9.0.0.0",
-            "fileVersion": "9.0.1125.51716"
+            "fileVersion": "9.0.1125.51716",
+            "localPath": "System.Diagnostics.DiagnosticSource.dll"
           }
         }
       },
@@ -674,7 +742,8 @@
         "runtime": {
           "lib/net8.0/System.Diagnostics.EventLog.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "System.Diagnostics.EventLog.dll"
           }
         },
         "runtimeTargets": {
@@ -682,13 +751,15 @@
             "rid": "win",
             "assetType": "runtime",
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "0.0.0.0"
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win/lib/net8.0/System.Diagnostics.EventLog.Messages.dll"
           },
           "runtimes/win/lib/net8.0/System.Diagnostics.EventLog.dll": {
             "rid": "win",
             "assetType": "runtime",
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "runtimes/win/lib/net8.0/System.Diagnostics.EventLog.dll"
           }
         }
       },
@@ -700,7 +771,8 @@
         "runtime": {
           "lib/net8.0/System.IdentityModel.Tokens.Jwt.dll": {
             "assemblyVersion": "7.5.1.0",
-            "fileVersion": "7.5.1.50405"
+            "fileVersion": "7.5.1.50405",
+            "localPath": "System.IdentityModel.Tokens.Jwt.dll"
           }
         }
       },
@@ -708,7 +780,8 @@
         "runtime": {
           "lib/net6.0/System.IO.Pipelines.dll": {
             "assemblyVersion": "6.0.0.0",
-            "fileVersion": "6.0.522.21309"
+            "fileVersion": "6.0.522.21309",
+            "localPath": "System.IO.Pipelines.dll"
           }
         }
       },
@@ -719,7 +792,8 @@
         "runtime": {
           "lib/net7.0/System.Management.dll": {
             "assemblyVersion": "4.0.0.0",
-            "fileVersion": "7.0.22.51805"
+            "fileVersion": "7.0.22.51805",
+            "localPath": "System.Management.dll"
           }
         },
         "runtimeTargets": {
@@ -727,7 +801,8 @@
             "rid": "win",
             "assetType": "runtime",
             "assemblyVersion": "4.0.0.0",
-            "fileVersion": "7.0.22.51805"
+            "fileVersion": "7.0.22.51805",
+            "localPath": "runtimes/win/lib/net7.0/System.Management.dll"
           }
         }
       },
@@ -735,7 +810,8 @@
         "runtime": {
           "lib/net6.0/System.Reactive.dll": {
             "assemblyVersion": "6.0.0.0",
-            "fileVersion": "6.0.0.1"
+            "fileVersion": "6.0.0.1",
+            "localPath": "System.Reactive.dll"
           }
         }
       },
@@ -743,7 +819,8 @@
         "runtime": {
           "lib/netcoreapp2.0/System.Runtime.CompilerServices.Unsafe.dll": {
             "assemblyVersion": "5.0.0.0",
-            "fileVersion": "5.0.20.51904"
+            "fileVersion": "5.0.20.51904",
+            "localPath": "System.Runtime.CompilerServices.Unsafe.dll"
           }
         }
       },
@@ -751,7 +828,8 @@
         "runtime": {
           "lib/net8.0/System.Security.Cryptography.Pkcs.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "fileVersion": "8.0.1024.46610",
+            "localPath": "System.Security.Cryptography.Pkcs.dll"
           }
         },
         "runtimeTargets": {
@@ -759,7 +837,8 @@
             "rid": "win",
             "assetType": "runtime",
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "fileVersion": "8.0.1024.46610",
+            "localPath": "runtimes/win/lib/net8.0/System.Security.Cryptography.Pkcs.dll"
           }
         }
       },
@@ -767,7 +846,8 @@
         "runtime": {
           "lib/net8.0/System.Security.Cryptography.ProtectedData.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.726.21808"
+            "fileVersion": "10.0.726.21808",
+            "localPath": "System.Security.Cryptography.ProtectedData.dll"
           }
         }
       },
@@ -778,7 +858,8 @@
         "runtime": {
           "lib/net8.0/System.Security.Cryptography.Xml.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.2626.16921"
+            "fileVersion": "8.0.2626.16921",
+            "localPath": "System.Security.Cryptography.Xml.dll"
           }
         }
       },
@@ -789,7 +870,8 @@
         "runtime": {
           "lib/net8.0/System.Security.Permissions.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "System.Security.Permissions.dll"
           }
         }
       },
@@ -797,7 +879,8 @@
         "runtime": {
           "lib/net8.0/System.Threading.Channels.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "System.Threading.Channels.dll"
           }
         }
       },
@@ -805,7 +888,8 @@
         "runtime": {
           "lib/net8.0/System.Windows.Extensions.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "System.Windows.Extensions.dll"
           }
         },
         "runtimeTargets": {
@@ -813,7 +897,8 @@
             "rid": "win",
             "assetType": "runtime",
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "runtimes/win/lib/net8.0/System.Windows.Extensions.dll"
           }
         }
       },
@@ -827,7 +912,8 @@
         "runtime": {
           "lib/net8.0/Websocket.Client.dll": {
             "assemblyVersion": "5.1.1.0",
-            "fileVersion": "5.1.1.0"
+            "fileVersion": "5.1.1.0",
+            "localPath": "Websocket.Client.dll"
           }
         }
       },
@@ -835,7 +921,8 @@
         "runtime": {
           "lib/net8.0/ZstdSharp.dll": {
             "assemblyVersion": "0.8.6.0",
-            "fileVersion": "0.8.6.0"
+            "fileVersion": "0.8.6.0",
+            "localPath": "ZstdSharp.dll"
           }
         }
       }
