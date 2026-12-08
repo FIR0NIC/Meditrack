@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "F:\\Meditrack\\MediTrack\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|f:\\meditrack\\meditrack\\meditrack\\startupforms\\welcomefrm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|solutionrelative:meditrack\\startupforms\\welcomefrm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|f:\\meditrack\\meditrack\\meditrack\\admin\\reports.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|solutionrelative:meditrack\\admin\\reports.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -106,11 +110,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "AdminDashboard.cs [Design]",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\AdminDashboard.cs",
               "RelativeDocumentMoniker": "MediTrack\\Admin\\AdminDashboard.cs",
@@ -118,12 +122,11 @@
               "RelativeToolTip": "MediTrack\\Admin\\AdminDashboard.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-30T11:25:18.596Z",
-              "IsPinned": true,
-              "EditorCaption": " [Design]"
+              "IsPinned": true
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Reports.cs [Design]",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\Reports.cs",
               "RelativeDocumentMoniker": "MediTrack\\Admin\\Reports.cs",
@@ -136,7 +139,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "AuditLogs.cs [Design]",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\AuditLogs.cs",
               "RelativeDocumentMoniker": "MediTrack\\Admin\\AuditLogs.cs",
@@ -144,12 +147,11 @@
               "RelativeToolTip": "MediTrack\\Admin\\AuditLogs.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-30T11:32:48.615Z",
-              "IsPinned": true,
-              "EditorCaption": " [Design]"
+              "IsPinned": true
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "AdminDashboard.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\AdminDashboard.cs",
               "RelativeDocumentMoniker": "MediTrack\\Admin\\AdminDashboard.cs",
@@ -158,18 +160,17 @@
               "ViewState": "AgIAAGUAAAAAAAAAAAAwwIQAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-03T12:42:31.957Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Reports.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\Reports.cs",
               "RelativeDocumentMoniker": "MediTrack\\Admin\\Reports.cs",
               "ToolTip": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\Reports.cs",
               "RelativeToolTip": "MediTrack\\Admin\\Reports.cs",
-              "ViewState": "AgIAACUBAAAAAAAAAAAywE8BAAABAAAAAAAAAA==",
+              "ViewState": "AgIAACYBAAAAAAAAAADwv08BAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-30T22:03:07.113Z",
               "IsPinned": true,
@@ -177,7 +178,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "AuditLogs.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\AuditLogs.cs",
               "RelativeDocumentMoniker": "MediTrack\\Admin\\AuditLogs.cs",
@@ -190,7 +191,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "ExportHelper.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\HelperClasses\\ExportHelper.cs",
               "RelativeDocumentMoniker": "MediTrack\\Admin\\HelperClasses\\ExportHelper.cs",
@@ -203,7 +204,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 0,
+              "Title": "WelcomeFrm.cs [Design]",
+              "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\StartUpForms\\WelcomeFrm.cs",
+              "RelativeDocumentMoniker": "MediTrack\\StartUpForms\\WelcomeFrm.cs",
+              "ToolTip": "F:\\Meditrack\\MediTrack\\MediTrack\\StartUpForms\\WelcomeFrm.cs [Design]",
+              "RelativeToolTip": "MediTrack\\StartUpForms\\WelcomeFrm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T17:23:17.089Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
               "Title": "Reports.Designer.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\Reports.Designer.cs",
               "RelativeDocumentMoniker": "MediTrack\\Admin\\Reports.Designer.cs",
@@ -211,12 +224,11 @@
               "RelativeToolTip": "MediTrack\\Admin\\Reports.Designer.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAF8BAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T08:05:14.989Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-08T08:05:14.989Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "ManageUsers.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\ManageUsers.cs",
               "RelativeDocumentMoniker": "MediTrack\\Admin\\ManageUsers.cs",
@@ -229,18 +241,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "ManageUsers.cs [Design]",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\ManageUsers.cs",
               "RelativeDocumentMoniker": "MediTrack\\Admin\\ManageUsers.cs",
               "ToolTip": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\ManageUsers.cs [Design]",
               "RelativeToolTip": "MediTrack\\Admin\\ManageUsers.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-30T12:18:08.951Z"
+              "WhenOpened": "2026-11-30T12:18:08.951Z",
+              "EditorCaption": " [Design]"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "LoginService.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\LogIn\\HelperClasses\\LoginService.cs",
               "RelativeDocumentMoniker": "MediTrack\\LogIn\\HelperClasses\\LoginService.cs",
@@ -252,18 +265,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "ManageUsers.resx",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\ManageUsers.resx",
               "RelativeDocumentMoniker": "MediTrack\\Admin\\ManageUsers.resx",
               "ToolTip": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\ManageUsers.resx",
               "RelativeToolTip": "MediTrack\\Admin\\ManageUsers.resx",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
-              "WhenOpened": "2026-11-30T12:18:24.872Z"
+              "WhenOpened": "2026-11-30T12:18:24.872Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "ManageUsers.Designer.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Admin\\ManageUsers.Designer.cs",
               "RelativeDocumentMoniker": "MediTrack\\Admin\\ManageUsers.Designer.cs",
@@ -271,11 +285,12 @@
               "RelativeToolTip": "MediTrack\\Admin\\ManageUsers.Designer.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-30T12:18:13.576Z"
+              "WhenOpened": "2026-11-30T12:18:13.576Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 19,
               "Title": "NewCompanyFrm.cs [Design]",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\StartUpForms\\NewCompanyFrm.cs",
               "RelativeDocumentMoniker": "MediTrack\\StartUpForms\\NewCompanyFrm.cs",
@@ -286,7 +301,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "DatabaseService.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Database\\DatabaseService.cs",
               "RelativeDocumentMoniker": "MediTrack\\Database\\DatabaseService.cs",
@@ -298,7 +313,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 17,
               "Title": "CompanyService.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\LogIn\\CompanyService.cs",
               "RelativeDocumentMoniker": "MediTrack\\LogIn\\CompanyService.cs",
@@ -310,7 +325,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 16,
               "Title": "LogInForm.Designer.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\LogIn\\LogInForm.Designer.cs",
               "RelativeDocumentMoniker": "MediTrack\\LogIn\\LogInForm.Designer.cs",
@@ -318,11 +333,12 @@
               "RelativeToolTip": "MediTrack\\LogIn\\LogInForm.Designer.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAEwBAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-30T11:54:30.634Z"
+              "WhenOpened": "2026-11-30T11:54:30.634Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "LogInForm.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\LogIn\\LogInForm.cs",
               "RelativeDocumentMoniker": "MediTrack\\LogIn\\LogInForm.cs",
@@ -335,7 +351,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 20,
               "Title": "DoctorDashboard.Designer.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Doctor\\DoctorDashboard.Designer.cs",
               "RelativeDocumentMoniker": "MediTrack\\Doctor\\DoctorDashboard.Designer.cs",
@@ -347,18 +363,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 18,
               "Title": "LogInForm.cs [Design]",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\LogIn\\LogInForm.cs",
               "RelativeDocumentMoniker": "MediTrack\\LogIn\\LogInForm.cs",
               "ToolTip": "F:\\Meditrack\\MediTrack\\MediTrack\\LogIn\\LogInForm.cs [Design]",
               "RelativeToolTip": "MediTrack\\LogIn\\LogInForm.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-30T10:25:31.409Z"
+              "WhenOpened": "2026-11-30T10:25:31.409Z",
+              "EditorCaption": " [Design]"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 21,
               "Title": "ReceptionistDashboard.Designer.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Receptionist\\ReceptionistDashboard.Designer.cs",
               "RelativeDocumentMoniker": "MediTrack\\Receptionist\\ReceptionistDashboard.Designer.cs",
@@ -370,7 +387,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 22,
               "Title": "ReceptionistDashboard.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\Receptionist\\ReceptionistDashboard.cs",
               "RelativeDocumentMoniker": "MediTrack\\Receptionist\\ReceptionistDashboard.cs",
@@ -382,7 +399,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 23,
               "Title": "LoginLockoutService.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\MediTrack\\LogIn\\HelperClasses\\LoginLockoutService.cs",
               "RelativeDocumentMoniker": "MediTrack\\LogIn\\HelperClasses\\LoginLockoutService.cs",
@@ -394,7 +411,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 24,
               "Title": "Program.cs",
               "DocumentMoniker": "F:\\Meditrack\\MediTrack\\DBConfigSetup\\Program.cs",
               "RelativeDocumentMoniker": "DBConfigSetup\\Program.cs",
