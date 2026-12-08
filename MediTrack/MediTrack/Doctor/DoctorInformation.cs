@@ -1,4 +1,6 @@
-﻿using MediTrack;
+﻿using MongoDB.Bson;
+using MongoDB.Driver;
+using MediTrack;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -17,6 +19,17 @@ namespace MediTrack
     {
         private readonly string _username, _companyName, _companyId, _userId, _sessionToken;
         private readonly DoctorDashboard _dashboard;
+        private static readonly string[] DoctorSpecialities =
+       {
+            "General Practitioner", "Family Physician", "Internist", "Pediatrician",
+            "OB/GYN", "General Surgeon", "Thoracic Surgeon",
+            "Orthopedic Surgeon", "Neurosurgeon", "Plastic Surgeon", "Cardiologist",
+            "Neurologist", "Dermatologist", "Psychiatrist", "Ophthalmologist",
+            "Otolaryngologist", "Anesthesiologist", "Radiologist", "Pathologist",
+            "Urologist", "Nephrologist", "Pulmonologist", "Gastroenterologist",
+            "Endocrinologist", "Oncologist", "Hematologist", "Rheumatologist",
+            "Infectious Disease Specialist", "Emergency Medicine Physician"
+        };
         public DoctorInformation(string username, string companyName, string userId, string sessionToken, DoctorDashboard dashboard)
         {
             InitializeComponent();
@@ -27,11 +40,17 @@ namespace MediTrack
             _sessionToken = sessionToken;
             _dashboard = dashboard;
 
-            var saved = ProfileStore.Get(_userId);
+            ddbSpecialization.DropDownStyle = ComboBoxStyle.DropDownList;
+            ddbSpecialization.IntegralHeight = false;
+            ddbSpecialization.DropDownHeight = 200;
+            ddbSpecialization.Items.Clear();
+            ddbSpecialization.Items.AddRange(DoctorSpecialities);
+
+            var saved = DoctorProfileService.Get(_userId);
             if (saved != null)
             {
                 txtDoctorName.Text = saved.Name;
-                txtSpeciality.Text = saved.Specialization;
+                ddbSpecialization.Text = saved.Specialization;
                 txtContactNo.Text = saved.ContactNo;
                 txtEmail.Text = saved.Email;
             }
@@ -99,7 +118,7 @@ namespace MediTrack
         {
             return string.IsNullOrWhiteSpace(txtDoctorName.Text)
                 && string.IsNullOrWhiteSpace(txtContactNo.Text)
-                && string.IsNullOrWhiteSpace(txtSpeciality.Text)
+                && string.IsNullOrWhiteSpace(ddbSpecialization.Text)
                 && string.IsNullOrWhiteSpace(txtEmail.Text);
         }
 
@@ -126,15 +145,19 @@ namespace MediTrack
                 throw new InvalidFieldException("Contact number must be exactly 11 digits (e.g. 09123456789).", txtContactNo);
         }
 
+       
+
         private void ValidateSpeciality()
         {
-            string spec = txtSpeciality.Text.Trim();
+            string spec = ddbSpecialization.Text.Trim();
 
             if (string.IsNullOrWhiteSpace(spec))
-                throw new InvalidFieldException("Speciality cannot be empty.", txtSpeciality);
+                throw new InvalidFieldException("Speciality cannot be empty.", ddbSpecialization);
 
-            if (!Regex.IsMatch(spec, @"^[A-Za-z\s\-]+$"))
-                throw new InvalidFieldException("Speciality can only contain letters, spaces and hyphens.", txtSpeciality);
+            if (!DoctorSpecialities.Contains(spec, StringComparer.OrdinalIgnoreCase))
+                throw new InvalidFieldException(
+                    "Please enter a valid doctor specialization (e.g. Cardiologist, Pediatrician).",
+                   ddbSpecialization);
         }
 
         private void ValidateEmail()
@@ -157,15 +180,14 @@ namespace MediTrack
         }
         private void btnSaveAndReturn_Click(object sender, EventArgs e)
         {
+            DialogResult = DialogResult.None;
+
             try
             {
                 if (AllFieldsEmpty())
                 {
-                    MessageBox.Show(
-                        "All fields are empty. Please fill in your information before saving.",
-                        "Incomplete Profile",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
+                    MessageBox.Show("All fields are empty. Please fill in your information before saving.",
+                        "Incomplete Profile", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     txtDoctorName.Focus();
                     return;
                 }
@@ -175,24 +197,26 @@ namespace MediTrack
                 ValidateSpeciality();
                 ValidateEmail();
 
-                DialogResult result = MessageBox.Show(
-                    "Are Your Credentials Correct?",
-                    "Confirm Profile Change",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
-
-                if (result != DialogResult.Yes)
+                if (MessageBox.Show("Are Your Credentials Correct?", "Confirm Profile Change",
+                        MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                     return;
-
+             
                 _dashboard.UpdateProfile(
                     txtDoctorName.Text.Trim(),
-                    txtSpeciality.Text.Trim(),
+                    ddbSpecialization.Text.Trim(),
                     txtContactNo.Text.Trim(),
                     txtEmail.Text.Trim());
 
-                _dashboard.Show();
-                _dashboard.BringToFront();
-                this.Hide();
+                if (Modal)
+                {
+                    DialogResult = DialogResult.OK;
+                }
+                else
+                {
+                    _dashboard.Show();
+                    _dashboard.BringToFront();
+                    Hide();
+                }
             }
             catch (InvalidFieldException ex)
             {
@@ -201,7 +225,8 @@ namespace MediTrack
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Something went wrong: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Something went wrong: " + ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -231,52 +256,7 @@ namespace MediTrack
 
         private void infoCloseButton_Click_1(object sender, EventArgs e)
         {
-            try
-            {
-                if (AllFieldsEmpty())
-                {
-                    MessageBox.Show(
-                        "All fields are empty. Please fill in your information before saving.",
-                        "Incomplete Profile",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
-                    txtDoctorName.Focus();
-                    return;
-                }
-
-                ValidateName();
-                ValidateContactNo();
-                ValidateSpeciality();
-                ValidateEmail();
-
-                DialogResult result = MessageBox.Show(
-                    "Are Your Credentials Correct?",
-                    "Confirm Profile Change",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
-
-                if (result != DialogResult.Yes)
-                    return;
-
-                _dashboard.UpdateProfile(
-                    txtDoctorName.Text.Trim(),
-                    txtSpeciality.Text.Trim(),
-                    txtContactNo.Text.Trim(),
-                    txtEmail.Text.Trim());
-
-                _dashboard.Show();
-                _dashboard.BringToFront();
-                this.Hide();
-            }
-            catch (InvalidFieldException ex)
-            {
-                MessageBox.Show(ex.Message, "Invalid Input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                ex.Field.Focus();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Something went wrong: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            btnSaveAndReturn_Click(sender, e);
         }
     }
 }

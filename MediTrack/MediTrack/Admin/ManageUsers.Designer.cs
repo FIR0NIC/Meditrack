@@ -70,6 +70,7 @@
             txtSearch = new CustomControls.CustomTextBox();
             label12 = new Label();
             btnBack = new RoundedButton();
+            checkedListBox1 = new CheckedListBox();
             titleBar.SuspendLayout();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvUsers).BeginInit();
@@ -133,7 +134,7 @@
             btnAdd.BorderSize = 0;
             btnAdd.FlatAppearance.BorderSize = 0;
             btnAdd.FlatStyle = FlatStyle.Flat;
-            btnAdd.Font = new Font("Dubai", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAdd.Font = new Font("Microsoft Sans Serif", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnAdd.ForeColor = Color.White;
             btnAdd.Location = new Point(363, 742);
             btnAdd.Name = "btnAdd";
@@ -152,7 +153,7 @@
             btnEdit.BorderSize = 0;
             btnEdit.FlatAppearance.BorderSize = 0;
             btnEdit.FlatStyle = FlatStyle.Flat;
-            btnEdit.Font = new Font("Dubai", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnEdit.Font = new Font("Microsoft Sans Serif", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnEdit.ForeColor = Color.White;
             btnEdit.Location = new Point(499, 742);
             btnEdit.Name = "btnEdit";
@@ -171,7 +172,7 @@
             btnDelete.BorderSize = 0;
             btnDelete.FlatAppearance.BorderSize = 0;
             btnDelete.FlatStyle = FlatStyle.Flat;
-            btnDelete.Font = new Font("Dubai", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDelete.Font = new Font("Microsoft Sans Serif", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnDelete.ForeColor = Color.White;
             btnDelete.Location = new Point(648, 742);
             btnDelete.Name = "btnDelete";
@@ -197,6 +198,7 @@
             // panel1
             // 
             panel1.BackColor = SystemColors.ControlLight;
+            panel1.Controls.Add(checkedListBox1);
             panel1.Controls.Add(label2);
             panel1.Controls.Add(lblPasswordStrength);
             panel1.Controls.Add(label1);
@@ -275,6 +277,7 @@
             cmbUserLevel.ShadowDecoration.CustomizableEdges = customizableEdges4;
             cmbUserLevel.Size = new Size(247, 36);
             cmbUserLevel.TabIndex = 55;
+            cmbUserLevel.SelectedIndexChanged += cmbUserLevel_SelectedIndexChanged;
             // 
             // label11
             // 
@@ -575,7 +578,7 @@
             btnClear.BorderSize = 0;
             btnClear.FlatAppearance.BorderSize = 0;
             btnClear.FlatStyle = FlatStyle.Flat;
-            btnClear.Font = new Font("Dubai", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnClear.Font = new Font("Microsoft Sans Serif", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnClear.ForeColor = Color.White;
             btnClear.Location = new Point(784, 742);
             btnClear.Name = "btnClear";
@@ -625,7 +628,7 @@
             btnBack.BorderSize = 0;
             btnBack.FlatAppearance.BorderSize = 0;
             btnBack.FlatStyle = FlatStyle.Flat;
-            btnBack.Font = new Font("Dubai", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnBack.Font = new Font("Microsoft Sans Serif", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnBack.ForeColor = Color.White;
             btnBack.Location = new Point(37, 742);
             btnBack.Name = "btnBack";
@@ -636,11 +639,19 @@
             btnBack.UseVisualStyleBackColor = false;
             btnBack.Click += btnBack_Click;
             // 
+            // checkedListBox1
+            // 
+            checkedListBox1.FormattingEnabled = true;
+            checkedListBox1.Location = new Point(958, 125);
+            checkedListBox1.Name = "checkedListBox1";
+            checkedListBox1.Size = new Size(120, 94);
+            checkedListBox1.TabIndex = 60;
+            // 
             // ManageUsers
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1266, 821);
+            ClientSize = new Size(1266, 788);
             Controls.Add(btnBack);
             Controls.Add(label12);
             Controls.Add(txtSearch);
@@ -655,6 +666,7 @@
             Name = "ManageUsers";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "ManageUsers";
+            Load += ManageUsers_Load;
             titleBar.ResumeLayout(false);
             titleBar.PerformLayout();
             panel1.ResumeLayout(false);
@@ -700,5 +712,6 @@
         private CustomControls.CustomTextBox txtSearch;
         private Label label12;
         private RoundedButton btnBack;
+        private CheckedListBox checkedListBox1;
     }
 }

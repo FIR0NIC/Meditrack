@@ -1,4 +1,6 @@
-﻿using MediTrack;
+﻿using MongoDB.Bson;
+using MongoDB.Driver;
+using MediTrack;
 using Npgsql;
 using System;
 using System.Data;
@@ -17,7 +19,7 @@ namespace MediTrack
         private bool _suppressSelectionChanged = false;
         private bool _isSearching = false;
         private readonly LoginService _loginService = new LoginService();
-        private decimal _vatRate = 12m;
+        private decimal _vatRate = 12m;       
         public DoctorDashboard(string username, string companyName, string userId, string sessionToken)
         {
             InitializeComponent();
@@ -34,29 +36,34 @@ namespace MediTrack
             SetUserContext(_username, _userId, _sessionToken);
             SetUserContext(_username, _companyId);
 
-            ShowProfile();
-
+            ShowProfile();         
         }
-
+       
+        
         public void ShowProfile()
         {
-            var p = ProfileStore.Get(_userId);
-            if (p == null) return;
-
-            lblDoctorName.Text = $"{(string.IsNullOrWhiteSpace(p.Name) ? _username : p.Name)} | Doctor";
-            lblSpecialization.Text = p.Specialization;
-            lblContactNo.Text = p.ContactNo;
-            lblEmail.Text = p.Email;
-        }
-        public void UpdateProfile(string doctorName, string specialization, string contactNo, string enail)
-        {
-            ProfileStore.Save(_userId, new DoctorProfile
+            try
             {
-                Name = doctorName,
-                Specialization = specialization,
-                ContactNo = contactNo,
-                Email = enail
-            });
+                var p = DoctorProfileService.Get(_userId);
+                SetStatusButton(DoctorProfileService.GetAvailability(_userId));
+                if (p == null) return;
+
+                lblDoctorName.Text = $"{(string.IsNullOrWhiteSpace(p.Name) ? _username : p.Name)} | Doctor";
+                lblSpecialization.Text = p.Specialization;
+                lblContactNo.Text = p.ContactNo;
+                lblEmail.Text = p.Email;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not load your profile: " + ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        public void UpdateProfile(string doctorName, string specialization, string contactNo, string email)
+        {
+            DoctorProfileService.Save(_userId,
+                new DoctorProfile(doctorName, specialization, contactNo, email));
 
             ShowProfile();
         }
@@ -91,27 +98,28 @@ namespace MediTrack
                 this);
             doctorInformation.Show();
         }
-
+        private void SetStatusButton(string status)
+        {
+            btnDoctorAvailability.Text = status;
+            btnDoctorAvailability.BackColor = status == "Available" ? Color.Green : Color.Firebrick;
+        }
         private void btnDoctorAvailability_Click(object sender, EventArgs e)
         {
-            if (btnDoctorAvailability.Text == "Unavailable")
-            {
-                btnDoctorAvailability.Text = "Available";
-                btnDoctorAvailability.BackColor = Color.Green;
-            }
-            else
-            {
-                DialogResult result = MessageBox.Show(
-                    "Set your status to Unavailable?",
-                    "Confirm Status Change",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
+            string newStatus = btnDoctorAvailability.Text == "Unavailable" ? "Available" : "Unavailable";
 
-                if (result == DialogResult.Yes)
-                {
-                    btnDoctorAvailability.Text = "Unavailable";
-                    btnDoctorAvailability.BackColor = Color.Firebrick;
-                }
+            if (newStatus == "Unavailable" && MessageBox.Show("Set your status to Unavailable?",
+                    "Confirm Status Change", MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+
+            try
+            {
+                DoctorProfileService.SetAvailability(_userId, newStatus);
+                SetStatusButton(newStatus);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not update status: " + ex.Message);
             }
         }
 

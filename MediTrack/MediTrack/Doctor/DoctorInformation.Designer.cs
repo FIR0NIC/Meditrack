@@ -28,6 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             titleBar = new Panel();
             infoCloseButton = new Button();
             closeButton = new Button();
@@ -38,10 +40,16 @@
             label4 = new Label();
             txtDoctorName = new CustomControls.CustomTextBox();
             txtContactNo = new CustomControls.CustomTextBox();
-            txtSpeciality = new CustomControls.CustomTextBox();
             txtEmail = new CustomControls.CustomTextBox();
             btnSaveAndReturn = new RoundedButton();
+            groupBox1 = new GroupBox();
+            groupBox2 = new GroupBox();
+            label6 = new Label();
+            label5 = new Label();
+            ddbSpecialization = new Guna.UI2.WinForms.Guna2ComboBox();
             titleBar.SuspendLayout();
+            groupBox1.SuspendLayout();
+            groupBox2.SuspendLayout();
             SuspendLayout();
             // 
             // titleBar
@@ -106,7 +114,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(464, 165);
+            label1.Location = new Point(45, 30);
             label1.Name = "label1";
             label1.Size = new Size(62, 21);
             label1.TabIndex = 19;
@@ -116,17 +124,17 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.Location = new Point(438, 316);
+            label2.Location = new Point(45, 96);
             label2.Name = "label2";
-            label2.Size = new Size(88, 21);
+            label2.Size = new Size(121, 21);
             label2.TabIndex = 20;
-            label2.Text = "Speciality:";
+            label2.Text = "Specialization:";
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label3.Location = new Point(414, 243);
+            label3.Location = new Point(45, 195);
             label3.Name = "label3";
             label3.Size = new Size(112, 21);
             label3.TabIndex = 21;
@@ -136,7 +144,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Century Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label4.Location = new Point(466, 394);
+            label4.Location = new Point(364, 195);
             label4.Name = "label4";
             label4.Size = new Size(60, 21);
             label4.TabIndex = 22;
@@ -153,14 +161,13 @@
             txtDoctorName.InnerBackColor = SystemColors.InactiveCaption;
             txtDoctorName.InnerForeColor = Color.Black;
             txtDoctorName.IsPasswordField = false;
-            txtDoctorName.Location = new Point(532, 156);
+            txtDoctorName.Location = new Point(45, 54);
             txtDoctorName.Name = "txtDoctorName";
             txtDoctorName.PasswordChar = '\0';
             txtDoctorName.PlaceholderColor = Color.Black;
             txtDoctorName.PlaceholderText = "";
-            txtDoctorName.Size = new Size(237, 39);
+            txtDoctorName.Size = new Size(586, 39);
             txtDoctorName.TabIndex = 29;
-            
             // 
             // txtContactNo
             // 
@@ -173,34 +180,14 @@
             txtContactNo.InnerBackColor = SystemColors.InactiveCaption;
             txtContactNo.InnerForeColor = Color.Black;
             txtContactNo.IsPasswordField = false;
-            txtContactNo.Location = new Point(532, 234);
+            txtContactNo.Location = new Point(45, 219);
             txtContactNo.Name = "txtContactNo";
             txtContactNo.PasswordChar = '\0';
             txtContactNo.PlaceholderColor = Color.Black;
             txtContactNo.PlaceholderText = "";
-            txtContactNo.Size = new Size(237, 39);
+            txtContactNo.Size = new Size(267, 39);
             txtContactNo.TabIndex = 30;
             txtContactNo.TextChanged += txtContactNo_TextChanged;
-            // 
-            // txtSpeciality
-            // 
-            txtSpeciality.BorderColor = SystemColors.ButtonFace;
-            txtSpeciality.BorderFocusColor = Color.FromArgb(30, 45, 61);
-            txtSpeciality.BorderRadius = 8;
-            txtSpeciality.BorderThickness = 2;
-            txtSpeciality.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            txtSpeciality.ForeColor = Color.Black;
-            txtSpeciality.InnerBackColor = SystemColors.InactiveCaption;
-            txtSpeciality.InnerForeColor = Color.Black;
-            txtSpeciality.IsPasswordField = false;
-            txtSpeciality.Location = new Point(532, 307);
-            txtSpeciality.Name = "txtSpeciality";
-            txtSpeciality.PasswordChar = '\0';
-            txtSpeciality.PlaceholderColor = Color.Black;
-            txtSpeciality.PlaceholderText = "";
-            txtSpeciality.Size = new Size(237, 39);
-            txtSpeciality.TabIndex = 31;
-            txtSpeciality.TextChanged += txtSpeciality_TextChanged;
             // 
             // txtEmail
             // 
@@ -213,12 +200,12 @@
             txtEmail.InnerBackColor = SystemColors.InactiveCaption;
             txtEmail.InnerForeColor = Color.Black;
             txtEmail.IsPasswordField = false;
-            txtEmail.Location = new Point(532, 385);
+            txtEmail.Location = new Point(364, 219);
             txtEmail.Name = "txtEmail";
             txtEmail.PasswordChar = '\0';
             txtEmail.PlaceholderColor = Color.Black;
             txtEmail.PlaceholderText = "";
-            txtEmail.Size = new Size(237, 39);
+            txtEmail.Size = new Size(267, 39);
             txtEmail.TabIndex = 32;
             txtEmail.TextChanged += txtEmail_TextChanged;
             // 
@@ -232,7 +219,7 @@
             btnSaveAndReturn.FlatStyle = FlatStyle.Flat;
             btnSaveAndReturn.Font = new Font("Microsoft Sans Serif", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnSaveAndReturn.ForeColor = Color.White;
-            btnSaveAndReturn.Location = new Point(564, 456);
+            btnSaveAndReturn.Location = new Point(475, 309);
             btnSaveAndReturn.Name = "btnSaveAndReturn";
             btnSaveAndReturn.Size = new Size(156, 40);
             btnSaveAndReturn.TabIndex = 33;
@@ -240,20 +227,79 @@
             btnSaveAndReturn.UseVisualStyleBackColor = false;
             btnSaveAndReturn.Click += btnSaveAndReturn_Click;
             // 
+            // groupBox1
+            // 
+            groupBox1.Controls.Add(ddbSpecialization);
+            groupBox1.Controls.Add(btnSaveAndReturn);
+            groupBox1.Controls.Add(txtEmail);
+            groupBox1.Controls.Add(txtContactNo);
+            groupBox1.Controls.Add(txtDoctorName);
+            groupBox1.Controls.Add(label3);
+            groupBox1.Controls.Add(label4);
+            groupBox1.Controls.Add(label1);
+            groupBox1.Controls.Add(label2);
+            groupBox1.Location = new Point(302, 226);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(682, 381);
+            groupBox1.TabIndex = 34;
+            groupBox1.TabStop = false;
+            // 
+            // groupBox2
+            // 
+            groupBox2.Controls.Add(label6);
+            groupBox2.Controls.Add(label5);
+            groupBox2.Location = new Point(302, 107);
+            groupBox2.Name = "groupBox2";
+            groupBox2.Size = new Size(682, 129);
+            groupBox2.TabIndex = 35;
+            groupBox2.TabStop = false;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Century Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label6.Location = new Point(45, 80);
+            label6.Name = "label6";
+            label6.Size = new Size(296, 17);
+            label6.TabIndex = 1;
+            label6.Text = "Enter Practitioner Contact and Speciality Details\r\n";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Century Gothic", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label5.Location = new Point(45, 48);
+            label5.Name = "label5";
+            label5.Size = new Size(281, 32);
+            label5.TabIndex = 0;
+            label5.Text = "Doctor Profile Details";
+            // 
+            // ddbSpecialization
+            // 
+            ddbSpecialization.BackColor = Color.Transparent;
+            ddbSpecialization.BorderColor = Color.White;
+            ddbSpecialization.CustomizableEdges = customizableEdges1;
+            ddbSpecialization.DrawMode = DrawMode.OwnerDrawFixed;
+            ddbSpecialization.DropDownStyle = ComboBoxStyle.DropDownList;
+            ddbSpecialization.FillColor = SystemColors.InactiveCaption;
+            ddbSpecialization.FocusedColor = Color.FromArgb(94, 148, 255);
+            ddbSpecialization.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
+            ddbSpecialization.Font = new Font("Segoe UI", 10F);
+            ddbSpecialization.ForeColor = Color.FromArgb(68, 88, 112);
+            ddbSpecialization.ItemHeight = 30;
+            ddbSpecialization.Location = new Point(45, 134);
+            ddbSpecialization.Name = "ddbSpecialization";
+            ddbSpecialization.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            ddbSpecialization.Size = new Size(586, 36);
+            ddbSpecialization.TabIndex = 56;
+            // 
             // DoctorInformation
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1267, 749);
-            Controls.Add(btnSaveAndReturn);
-            Controls.Add(txtEmail);
-            Controls.Add(txtSpeciality);
-            Controls.Add(txtContactNo);
-            Controls.Add(txtDoctorName);
-            Controls.Add(label4);
-            Controls.Add(label3);
-            Controls.Add(label2);
-            Controls.Add(label1);
+            Controls.Add(groupBox2);
+            Controls.Add(groupBox1);
             Controls.Add(titleBar);
             Font = new Font("Century Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             FormBorderStyle = FormBorderStyle.None;
@@ -262,8 +308,11 @@
             Text = "Form1";
             titleBar.ResumeLayout(false);
             titleBar.PerformLayout();
+            groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
+            groupBox2.ResumeLayout(false);
+            groupBox2.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
@@ -277,9 +326,13 @@
         private Label label4;
         private CustomControls.CustomTextBox txtDoctorName;
         private CustomControls.CustomTextBox txtContactNo;
-        private CustomControls.CustomTextBox txtSpeciality;
         private CustomControls.CustomTextBox txtEmail;
         private RoundedButton btnSaveAndReturn;
         private Button infoCloseButton;
+        private GroupBox groupBox1;
+        private GroupBox groupBox2;
+        private Label label6;
+        private Label label5;
+        private Guna.UI2.WinForms.Guna2ComboBox ddbSpecialization;
     }
 }
