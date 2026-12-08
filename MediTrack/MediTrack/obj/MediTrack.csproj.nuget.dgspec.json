@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Albert\\Documents\\GitHub\\Meditrack\\MediTrack\\MediTrack\\MediTrack\\MediTrack.csproj": {}
+    "C:\\Users\\Albert\\Desktop\\Medtrack2.0\\Meditrack\\MediTrack\\MediTrack\\MediTrack.csproj": {}
   },
   "projects": {
-    "D:\\Albert\\Documents\\GitHub\\Meditrack\\MediTrack\\MediTrack\\MediTrack\\MediTrack.csproj": {
+    "C:\\Users\\Albert\\Desktop\\Medtrack2.0\\Meditrack\\MediTrack\\MediTrack\\MediTrack.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Albert\\Documents\\GitHub\\Meditrack\\MediTrack\\MediTrack\\MediTrack\\MediTrack.csproj",
+        "projectUniqueName": "C:\\Users\\Albert\\Desktop\\Medtrack2.0\\Meditrack\\MediTrack\\MediTrack\\MediTrack.csproj",
         "projectName": "MediTrack",
-        "projectPath": "D:\\Albert\\Documents\\GitHub\\Meditrack\\MediTrack\\MediTrack\\MediTrack\\MediTrack.csproj",
+        "projectPath": "C:\\Users\\Albert\\Desktop\\Medtrack2.0\\Meditrack\\MediTrack\\MediTrack\\MediTrack.csproj",
         "packagesPath": "C:\\Users\\Albert\\.nuget\\packages\\",
-        "outputPath": "D:\\Albert\\Documents\\GitHub\\Meditrack\\MediTrack\\MediTrack\\MediTrack\\obj\\",
+        "outputPath": "C:\\Users\\Albert\\Desktop\\Medtrack2.0\\Meditrack\\MediTrack\\MediTrack\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Albert\\AppData\\Roaming\\NuGet\\NuGet.Config",

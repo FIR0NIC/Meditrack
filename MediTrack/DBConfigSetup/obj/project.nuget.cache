@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "+Z9EoBxQf/Y=",
+  "dgSpecHash": "dE8svD04Uq4=",
   "success": true,
-  "projectFilePath": "D:\\Albert\\Documents\\GitHub\\Meditrack\\MediTrack\\MediTrack\\DBConfigSetup\\DBConfigSetup.csproj",
+  "projectFilePath": "C:\\Users\\Albert\\Desktop\\Medtrack2.0\\Meditrack\\MediTrack\\DBConfigSetup\\DBConfigSetup.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Albert\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.0\\microsoft.extensions.dependencyinjection.abstractions.8.0.0.nupkg.sha512",
     "C:\\Users\\Albert\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.0\\microsoft.extensions.logging.abstractions.8.0.0.nupkg.sha512",
