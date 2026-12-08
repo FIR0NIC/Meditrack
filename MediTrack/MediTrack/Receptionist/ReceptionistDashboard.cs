@@ -16,15 +16,12 @@ namespace MediTrack.Receptionist
         private readonly string _username, _companyName, _userId, _sessionToken;
         private readonly LoginService _loginService = new LoginService();
         private TabControl tabs;
-        private TabPage tabPatients, tabConsult, tabDoctors, tabAppts;
-        private TextBox txtSearch, txtSymptoms, txtDiagnosis, txtNotes, txtRx, txtLab;
-        private Button btnSearch, btnSaveConsult, btnCancelEdit;
-        private Label lblPatient;
-        private ComboBox cboConsultDoctor, cboConsultStatus, cboDoctor, cboStatus;
+        private TabPage tabPatients, tabDoctors, tabAppts;
+        private TextBox txtSearch;
+        private Button btnSearch;
+        private ComboBox cboDoctor, cboStatus;
         private DateTimePicker dtFrom, dtTo;
-        private DataGridView dgvHistory, dgvDoctors, dgvAppts;
-        private BsonDocument _selectedPatient;
-        private BsonValue _editingConsultId;   // null = creating a new record
+        private DataGridView dgvDoctors, dgvAppts;
         public ReceptionistDashboard(string username, string companyName, string userId, string sessionToken)
         {
             InitializeComponent(); InitializeTitleBar(closeButton, titleBar, titleLabel);
@@ -44,7 +41,6 @@ namespace MediTrack.Receptionist
         private static IMongoCollection<BsonDocument> Patients => Col("patients");
         private static IMongoCollection<BsonDocument> Doctors => Col("doctors");
         private static IMongoCollection<BsonDocument> Appointments => Col("appointments");
-        private static IMongoCollection<BsonDocument> Consultations => Col("consultations");
         private static FilterDefinition<BsonDocument> Eq(string field, BsonValue value) => F.Eq(field, value);
         private Task UpdateByIdAsync(IMongoCollection<BsonDocument> col, BsonValue id, BsonDocument fields)
         {
@@ -53,11 +49,11 @@ namespace MediTrack.Receptionist
         }
         // fields added to every newly created patient
         private BsonDocument Created() => new BsonDocument { { "clinicId", ClinicId }, { "createdAt", DateTime.UtcNow }, { "createdBy", _username } };
-        // keeps denormalised names on appointments + consultations in sync
+        // keeps the denormalised patient name on appointments in sync
         private async Task SyncNameAsync(FilterDefinition<BsonDocument> by, string field, string value)
         {
-            var set = new BsonDocument("$set", new BsonDocument(field, value)); await Appointments.UpdateManyAsync(by, set);
-            await Consultations.UpdateManyAsync(by, set);
+            var set = new BsonDocument("$set", new BsonDocument(field, value));
+            await Appointments.UpdateManyAsync(by, set);
         }
         private static bool Exists(IMongoCollection<BsonDocument> col, string field, string value, BsonDocument existing) =>
             col.CountDocuments(existing == null ? Eq(field, value) : F.And(Eq(field, value), F.Ne("_id", existing["_id"]))) > 0;
@@ -85,10 +81,6 @@ namespace MediTrack.Receptionist
             var v = d.GetValue(key, BsonNull.Value);
             return v.IsBsonDateTime ? v.ToUniversalTime().ToLocalTime().ToString(format) : fallback;
         }
-        private static BsonArray Lines(string text) => new BsonArray(text.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
-            .Select(s => s.Trim()).Where(s => s.Length > 0));
-        private static string JoinArray(BsonDocument d, string key, string sep) =>
-            d.Contains(key) && d[key].IsBsonArray ? string.Join(sep, d[key].AsBsonArray.Select(x => x.ToString())) : "";
         // refills a combo but keeps what was selected/typed; 'filter' combos get an "All" first item
         private static void Fill(ComboBox c, IEnumerable<string> items, bool filter)
         {
@@ -117,7 +109,6 @@ namespace MediTrack.Receptionist
         }
         private static Label Lbl(string text) => new Label { Text = text, AutoSize = true, Margin = new Padding(3, 6, 3, 0) };
         private static TextBox Box(string text) => new TextBox { Text = text };
-        private static TextBox Multi(int height) => new TextBox { Multiline = true, Height = height, ScrollBars = ScrollBars.Vertical };
         private static ComboBox Combo(ComboBoxStyle style, int width = 121) => new ComboBox { DropDownStyle = style, Width = width };
         private static Button Btn(string text, int width, Action onClick)
         {
@@ -135,11 +126,6 @@ namespace MediTrack.Receptionist
                 Padding = new Padding(6, 6, 0, 4)
             };
             bar.Controls.AddRange(items); return bar;
-        }
-        private static void AddField(FlowLayoutPanel p, string label, Control c)
-        {
-            c.Width = 380; p.Controls.Add(new Label { Text = label, AutoSize = true, Margin = new Padding(3, 8, 3, 2) });
-            p.Controls.Add(c);
         }
         // Small modal dialog for add/edit. 'validate' returns an error message, or null when the input is OK.
         private bool Prompt(string title, Func<string> validate, params (string label, Control ctl)[] fields)
@@ -185,16 +171,15 @@ namespace MediTrack.Receptionist
             else { tabs.Bounds = dgvInventStatus.Bounds; tabs.Anchor = dgvInventStatus.Anchor; }
             parent.Controls.Remove(dgvInventStatus); parent.Controls.Add(tabs);
             parent.Controls.SetChildIndex(tabs, idx); tabPatients = new TabPage("Patients");
-            tabConsult = new TabPage("Consultation / Medical Records"); tabDoctors = new TabPage("Doctors");
-            tabAppts = new TabPage("Appointments"); tabs.TabPages.AddRange(new[] { tabPatients, tabConsult, tabDoctors, tabAppts });
-            BuildPatientsTab(); BuildConsultTab();
-            BuildDoctorsTab(); BuildAppointmentsTab();
+            tabDoctors = new TabPage("Doctors"); tabAppts = new TabPage("Appointments");
+            tabs.TabPages.AddRange(new[] { tabPatients, tabDoctors, tabAppts });
+            BuildPatientsTab(); BuildDoctorsTab(); BuildAppointmentsTab();
         }
         private void BuildPatientsTab()
         {
-            MakeGrid(dgvInventStatus, ("patient_code", "Patient ID", 15), ("full_name", "Full Name", 35),
-                ("birth_date", "Birth Date", 15), ("last_visit", "Last Consultation", 20));
-            dgvInventStatus.CellDoubleClick += (s, e) => { if (e.RowIndex >= 0) OpenConsultation(); };
+            MakeGrid(dgvInventStatus, ("patient_code", "Patient ID", 15), ("full_name", "Full Name", 30),
+                ("birth_date", "Birth Date", 15), ("gender", "Gender", 12), ("phone", "Phone", 28));
+            dgvInventStatus.CellDoubleClick += async (s, e) => { if (e.RowIndex >= 0) await ViewPatientRecordAsync(); };
             txtSearch = new TextBox { Width = 200 };
             txtSearch.KeyDown += async (s, e) => { if (e.KeyCode != Keys.Enter) return; e.SuppressKeyPress = true; await LoadPatientsAsync(); };
             btnSearch = Btn("Search", 70, async () => await LoadPatientsAsync()); tabPatients.Controls.Add(dgvInventStatus);
@@ -202,52 +187,19 @@ namespace MediTrack.Receptionist
                 Btn("Clear", 60, async () => { txtSearch.Clear(); await LoadPatientsAsync(); }),
                 Btn("Add Patient", 90, async () => await EditPatientAsync(null)),
                 Btn("Edit Patient", 90, async () => await EditPatientAsync(dgvInventStatus.CurrentRow?.Tag as BsonDocument)),
-                Btn("Open Consultation", 130, OpenConsultation),
+                Btn("View Record", 100, async () => await ViewPatientRecordAsync()),
                 Btn("Add Appointment", 130, async () => await AddAppointmentAsync())));
         }
-        private void BuildConsultTab()
-        {
-            cboConsultDoctor = Combo(ComboBoxStyle.DropDown); // editable so older names still work
-            cboConsultStatus = Combo(ComboBoxStyle.DropDown); // type your own, or pick one used before
-            txtSymptoms = Multi(60); txtDiagnosis = Multi(60); txtNotes = Multi(70); txtRx = Multi(70); txtLab = Multi(70);
-            var form = new FlowLayoutPanel
-            {
-                Dock = DockStyle.Left,
-                Width = 420,
-                FlowDirection = FlowDirection.TopDown,
-                WrapContents = false,
-                AutoScroll = true,
-                Padding = new Padding(8)
-            };
-            AddField(form, "Doctor", cboConsultDoctor); AddField(form, "Status", cboConsultStatus);
-            AddField(form, "Symptoms", txtSymptoms); AddField(form, "Diagnosis", txtDiagnosis);
-            AddField(form, "Notes", txtNotes); AddField(form, "Prescriptions (one per line)", txtRx);
-            AddField(form, "Lab requests (one per line)", txtLab);
-            btnSaveConsult = Btn("Save Consultation", 380, async () => await SaveConsultationAsync()); btnSaveConsult.Height = 34;
-            btnCancelEdit = Btn("Cancel Edit", 380, ResetConsultForm); btnCancelEdit.Visible = false;
-            form.Controls.AddRange(new Control[] { btnSaveConsult, btnCancelEdit });
-            lblPatient = new Label
-            {
-                Dock = DockStyle.Top,
-                Height = 30,
-                Padding = new Padding(6, 8, 0, 0),
-                Font = new Font(Font, FontStyle.Bold),
-                Text = "No patient selected – pick one in the Patients tab."
-            };
-            dgvHistory = MakeGrid(new DataGridView(), ("date", "Date", 18), ("status", "Status", 14),
-                ("diagnosis", "Diagnosis", 34), ("symptoms", "Symptoms", 34));
-            dgvHistory.CellDoubleClick += (s, e) => ShowConsultation(e.RowIndex); tabConsult.Controls.Add(dgvHistory);
-            tabConsult.Controls.Add(Bar(Btn("Edit Selected", 100, EditSelectedConsultation),
-                Btn("Change Status", 110, async () => await ChangeConsultStatusAsync()),
-                Btn("View Details", 100, () => { if (dgvHistory.CurrentRow != null) ShowConsultation(dgvHistory.CurrentRow.Index); })));
-            tabConsult.Controls.Add(lblPatient); tabConsult.Controls.Add(form);
-        }
+
         private void BuildDoctorsTab()
         {
-            dgvDoctors = MakeGrid(new DataGridView(), ("name", "Doctor", 40), ("specialty", "Specialty", 35),
-                ("phone", "Phone", 25));
+            dgvDoctors = MakeGrid(new DataGridView(), ("name", "Doctor", 35), ("specialty", "Specialty", 30),
+                ("phone", "Phone", 20), ("availability", "Availability", 15));
             tabDoctors.Controls.Add(dgvDoctors);
+            // reload whenever the receptionist opens the Doctors tab
+            tabs.SelectedIndexChanged += async (s, e) => { if (tabs.SelectedTab == tabDoctors) await LoadDoctorsAsync(); };
         }
+
         private void BuildAppointmentsTab()
         {
             DateTimePicker Picker() => new DateTimePicker { ShowCheckBox = true, Checked = false, Format = DateTimePickerFormat.Short, Width = 110 };
@@ -282,9 +234,8 @@ namespace MediTrack.Receptionist
                 dgvInventStatus.Rows.Clear();
                 foreach (var p in patients)
                 {
-                    var last = await Consultations.Find(Eq("patientId", p["_id"])).Sort(S.Descending("createdAt")).Limit(1).FirstOrDefaultAsync();
                     int i = dgvInventStatus.Rows.Add(Str(p, "patientCode"), Str(p, "fullName"), Fmt(p, "birthDate", "yyyy-MM-dd"),
-                        last == null ? "-" : Fmt(last, "createdAt", fallback: "-"));
+                        Str(p, "gender"), Str(p, "phone"));
                     dgvInventStatus.Rows[i].Tag = p;
                 }
             }
@@ -307,19 +258,41 @@ namespace MediTrack.Receptionist
                 var txtName = Box(isNew ? "" : Str(existing, "fullName"));
                 var txtPhone = Box(isNew ? "" : Str(existing, "phone"));
                 var txtAddress = Box(isNew ? "" : Str(existing, "address"));
+                var txtEmail = Box(isNew ? "" : Str(existing, "email"));
+                var txtEmergency = Box(isNew ? "" : Str(existing, "emergencyContact"));
+                var txtAllergies = Box(isNew ? "" : Str(existing, "allergies"));
+                var txtHistory = Box(isNew ? "" : Str(existing, "medicalHistory"));
+
+                var cboGender = Combo(ComboBoxStyle.DropDownList);
+                cboGender.Items.AddRange(new object[] { "Male", "Female", "Other" });
+                cboGender.SelectedIndex = Math.Max(cboGender.Items.IndexOf(isNew ? "" : Str(existing, "gender")), 0);
+
+                var cboBlood = Combo(ComboBoxStyle.DropDownList);
+                cboBlood.Items.AddRange(new object[] { "Unknown", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-" });
+                cboBlood.SelectedIndex = Math.Max(cboBlood.Items.IndexOf(isNew ? "" : Str(existing, "bloodType")), 0);
+
                 var dtp = new DateTimePicker { Format = DateTimePickerFormat.Short, MaxDate = DateTime.Today };
                 var born = !isNew && existing.GetValue("birthDate", BsonNull.Value).IsBsonDateTime
                     ? existing["birthDate"].ToUniversalTime().ToLocalTime().Date : DateTime.Today.AddYears(-30);
                 dtp.Value = born > dtp.MaxDate ? dtp.MaxDate : (born < dtp.MinDate ? dtp.MinDate : born);
+
                 bool ok = Prompt(isNew ? "Add Patient" : "Edit Patient", () => {
                     if (string.IsNullOrWhiteSpace(txtName.Text)) return "Full name is required.";
                     if (string.IsNullOrWhiteSpace(txtCode.Text)) return "Patient ID is required.";
+                    if (txtEmail.Text.Trim().Length > 0 && !Regex.IsMatch(txtEmail.Text.Trim(), @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+                        return "Email address is not valid.";
                     return Exists(Patients, "patientCode", txtCode.Text.Trim(), existing) ? "That Patient ID is already used." : null;
-                }, ("Patient ID", txtCode), ("Full name", txtName), ("Birth date", dtp), ("Phone", txtPhone), ("Address", txtAddress));
+                }, ("Patient ID", txtCode), ("Full name", txtName), ("Birth date", dtp), ("Gender", cboGender),
+                   ("Blood type", cboBlood), ("Phone", txtPhone), ("Email", txtEmail), ("Address", txtAddress),
+                   ("Emergency contact (name / phone)", txtEmergency), ("Allergies", txtAllergies), ("Medical history", txtHistory));
                 if (!ok) return;
+
                 var fields = new BsonDocument {
-                    { "patientCode", txtCode.Text.Trim() }, { "fullName", txtName.Text.Trim() }, { "birthDate", dtp.Value.Date.ToUniversalTime() },
-                    { "phone", txtPhone.Text.Trim() }, { "address", txtAddress.Text.Trim() }
+                    { "patientCode", txtCode.Text.Trim() }, { "fullName", txtName.Text.Trim() },
+                    { "birthDate", dtp.Value.Date.ToUniversalTime() }, { "gender", cboGender.Text }, { "bloodType", cboBlood.Text },
+                    { "phone", txtPhone.Text.Trim() }, { "email", txtEmail.Text.Trim() }, { "address", txtAddress.Text.Trim() },
+                    { "emergencyContact", txtEmergency.Text.Trim() }, { "allergies", txtAllergies.Text.Trim() },
+                    { "medicalHistory", txtHistory.Text.Trim() }
                 };
                 if (isNew)
                 {
@@ -332,158 +305,104 @@ namespace MediTrack.Receptionist
                     var newName = fields["fullName"].AsString;
                     if (newName != Str(existing, "fullName"))
                         await SyncNameAsync(Eq("patientId", existing["_id"]), "patientName", newName);
-                    if (_selectedPatient != null && _selectedPatient["_id"] == existing["_id"])
-                    {
-                        _selectedPatient = await Patients.Find(Eq("_id", existing["_id"])).FirstOrDefaultAsync();
-                        ShowSelectedPatient();
-                    }
                 }
                 await LoadPatientsAsync();
                 await LoadAppointmentsAsync();
             });
         }
-        private void ShowSelectedPatient() =>
-            lblPatient.Text = $"Patient: {Str(_selectedPatient, "fullName")}  ({Str(_selectedPatient, "patientCode")})";
+
+        // shows the full patient profile
+        private Task ViewPatientRecordAsync() => Run("viewing patient record", async () => {
+            var p = Pick(dgvInventStatus, "patient", "patient");
+            if (p == null) return;
+
+            string age = "-";
+            if (p.GetValue("birthDate", BsonNull.Value).IsBsonDateTime)
+            {
+                var b = p["birthDate"].ToUniversalTime().ToLocalTime().Date;
+                int a = DateTime.Today.Year - b.Year;
+                if (b > DateTime.Today.AddYears(-a)) a--;
+                age = a.ToString();
+            }
+
+            string Or(string v) => string.IsNullOrWhiteSpace(v) ? "-" : v;
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine($"Patient ID: {Str(p, "patientCode")}");
+            sb.AppendLine($"Name: {Str(p, "fullName")}");
+            sb.AppendLine($"Birth date: {Fmt(p, "birthDate", "yyyy-MM-dd", "-")}   Age: {age}");
+            sb.AppendLine($"Gender: {Or(Str(p, "gender"))}   Blood type: {Or(Str(p, "bloodType"))}");
+            sb.AppendLine($"Phone: {Or(Str(p, "phone"))}");
+            sb.AppendLine($"Email: {Or(Str(p, "email"))}");
+            sb.AppendLine($"Address: {Or(Str(p, "address"))}");
+            sb.AppendLine($"Emergency contact: {Or(Str(p, "emergencyContact"))}");
+            sb.AppendLine();
+            sb.AppendLine($"Allergies: {Or(Str(p, "allergies"))}");
+            sb.AppendLine($"Medical history: {Or(Str(p, "medicalHistory"))}");
+
+            ShowInfo(sb.ToString(), "Patient record");
+            await Task.CompletedTask;
+        });
 
         // --------- Doctors ----------
         private Task LoadDoctorsAsync() => Run("loading doctors", async () => {
-            var docs = await Doctors.Find(F.Empty).Sort(S.Ascending("name")).ToListAsync();
+            var docs = await Col("users").Find(ActiveDoctors).Sort(S.Ascending("fullName")).ToListAsync();
             dgvDoctors.Rows.Clear();
             foreach (var d in docs)
             {
-                int i = dgvDoctors.Rows.Add(Str(d, "name"), Str(d, "specialty"), Str(d, "phone"));
+                int i = dgvDoctors.Rows.Add(Str(d, "fullName"), Str(d, "specialty"), Str(d, "phone"), Availability(d));
                 dgvDoctors.Rows[i].Tag = d;
+                dgvDoctors.Rows[i].Cells["availability"].Style.ForeColor = IsAvailable(d) ? Color.Green : Color.Red;
             }
-            var names = docs.Select(d => Str(d, "name")).Where(n => n.Length > 0).ToList();
-            // appointment filter: all doctors + names already used; consultation form: all doctors
+            var names = docs.Select(d => Str(d, "fullName")).Where(n => n.Length > 0).ToList();
+            // appointment filter: all doctors + names already used
             Fill(cboDoctor, names.Union(await DistinctAsync(Appointments, "doctorName")).OrderBy(n => n), true);
-            Fill(cboConsultDoctor, names, false);
         });
         // suggestions come from what has actually been entered
-        private Task LoadStatusesAsync() => Run("loading statuses", async () => {
-            Fill(cboConsultStatus, await DistinctAsync(Consultations, "status"), false);
+        private Task LoadStatusesAsync() => Run("loading statuses", async () =>
+        {
             Fill(cboStatus, await DistinctAsync(Appointments, "status"), true);
         });
+        private static FilterDefinition<BsonDocument> ActiveDoctors =>
+           F.And(Eq("role", "Doctor"), F.Ne("isActive", false));
 
-        // --------- Consultations ----------
-        private void ResetConsultForm()
-        {
-            _editingConsultId = null;
-            foreach (var t in new[] { txtSymptoms, txtDiagnosis, txtNotes, txtRx, txtLab }) t.Clear();
-            cboConsultStatus.Text = "";
-            btnSaveConsult.Text = "Save Consultation";
-            btnCancelEdit.Visible = false;
-        }
-        private async void OpenConsultation()
-        {
-            var p = Pick(dgvInventStatus, "patient", "patient");
-            if (p == null) return;
-            // don't carry an in-progress edit over to another patient
-            if (_selectedPatient == null || _selectedPatient["_id"] != p["_id"]) ResetConsultForm();
-            _selectedPatient = p;
-            ShowSelectedPatient();
-            tabs.SelectedTab = tabConsult;
-            await LoadHistoryAsync();
-        }
-        private void EditSelectedConsultation()
-        {
-            var h = Pick(dgvHistory, "consultation record", "record");
-            if (h == null) return;
-            _editingConsultId = h["_id"];
-            cboConsultDoctor.Text = Str(h, "doctorName");
-            cboConsultStatus.Text = Str(h, "status");
-            txtSymptoms.Text = Str(h, "symptoms");
-            txtDiagnosis.Text = Str(h, "diagnosis");
-            txtNotes.Text = Str(h, "notes");
-            txtRx.Text = JoinArray(h, "prescriptions", Environment.NewLine);
-            txtLab.Text = JoinArray(h, "labRequests", Environment.NewLine);
-            btnSaveConsult.Text = "Update Consultation";
-            btnCancelEdit.Visible = true;
-        }
-        private Task ChangeConsultStatusAsync() => Run("changing status", async () => {
-            var h = Pick(dgvHistory, "consultation record", "record");
-            if (h == null) return;
-            var cbo = Combo(ComboBoxStyle.DropDown);
-            cbo.Items.AddRange(cboConsultStatus.Items.Cast<object>().ToArray());
-            cbo.Text = Str(h, "status");
-            if (!Prompt("Change Consultation Status",
-                () => string.IsNullOrWhiteSpace(cbo.Text) ? "Status is required." : null, ("Status", cbo))) return;
-            await UpdateByIdAsync(Consultations, h["_id"], new BsonDocument("status", cbo.Text.Trim()));
-            await LoadHistoryAsync();
-            await LoadStatusesAsync();
-        });
-        private async Task SaveConsultationAsync()
-        {
-            if (_selectedPatient == null) { ShowInfo("Select a patient in the Patients tab first.", "No patient"); return; }
-            if (string.IsNullOrWhiteSpace(txtSymptoms.Text) && string.IsNullOrWhiteSpace(txtDiagnosis.Text))
-            {
-                ShowInfo("Enter at least symptoms or a diagnosis.", "Missing data", MessageBoxIcon.Warning);
-                return;
-            }
-            try
-            {
-                btnSaveConsult.Enabled = false;
-                bool isEdit = _editingConsultId != null;
-                var fields = new BsonDocument {
-                    { "doctorName", cboConsultDoctor.Text.Trim() }, { "status", cboConsultStatus.Text.Trim() },
-                    { "symptoms", txtSymptoms.Text.Trim() }, { "diagnosis", txtDiagnosis.Text.Trim() }, { "notes", txtNotes.Text.Trim() },
-                    { "prescriptions", Lines(txtRx.Text) }, { "labRequests", Lines(txtLab.Text) }
-                };
-                if (isEdit)
-                    await UpdateByIdAsync(Consultations, _editingConsultId, fields);
-                else
-                {
-                    fields.AddRange(new BsonDocument {
-                        { "clinicId", ClinicId }, { "patientId", _selectedPatient["_id"] }, { "patientName", Str(_selectedPatient, "fullName") },
-                        { "recordedBy", _username }, { "recordedById", _userId }, { "createdAt", DateTime.UtcNow }
-                    });
-                    await Consultations.InsertOneAsync(fields);
-                }
-                ResetConsultForm();
-                await LoadHistoryAsync();
-                await LoadPatientsAsync(); // refresh "last consultation"
-                await LoadStatusesAsync();
-                ShowInfo(isEdit ? "Consultation updated." : "Consultation saved.", "Success");
-            }
-            catch (Exception ex) { ShowError("saving consultation", ex); }
-            finally { btnSaveConsult.Enabled = true; }
-        }
-        private Task LoadHistoryAsync() => _selectedPatient == null ? Task.CompletedTask : Run("loading history", async () => {
-            var history = await Consultations.Find(Eq("patientId", _selectedPatient["_id"])).Sort(S.Descending("createdAt")).ToListAsync();
-            dgvHistory.Rows.Clear();
-            foreach (var h in history)
-                dgvHistory.Rows[dgvHistory.Rows.Add(Fmt(h, "createdAt"), Str(h, "status", "-"), Str(h, "diagnosis"), Str(h, "symptoms"))].Tag = h;
-        });
-        private void ShowConsultation(int rowIndex)
-        {
-            if (rowIndex < 0 || !(dgvHistory.Rows[rowIndex].Tag is BsonDocument h)) return;
-            ShowInfo($"Date: {dgvHistory.Rows[rowIndex].Cells["date"].Value}\nDoctor: {Str(h, "doctorName")}\nStatus: {Str(h, "status", "-")}\n\n" +
-                $"Symptoms: {Str(h, "symptoms")}\nDiagnosis: {Str(h, "diagnosis")}\nNotes: {Str(h, "notes")}\n\n" +
-                $"Prescriptions:\n  - {JoinArray(h, "prescriptions", "\n  - ")}\n\n" +
-                $"Lab requests:\n  - {JoinArray(h, "labRequests", "\n  - ")}\n\n" + $"Recorded by: {Str(h, "recordedBy")}", "Consultation details");
-        }
+        // a missing "availability" field counts as Available
+        private static bool IsAvailable(BsonDocument d) =>
+            !string.Equals(Str(d, "availability").Trim(), "Unavailable", StringComparison.OrdinalIgnoreCase);
+
+        private static string Availability(BsonDocument d) => IsAvailable(d) ? "Available" : "Unavailable";
 
         // --------- Appointments ----------
         private Task AddAppointmentAsync() => Run("adding appointment", async () => {
             var patient = Pick(dgvInventStatus, "patient", "patient");
             if (patient == null) return;
 
-            // active doctor accounts that are not marked Unavailable
-            var doctors = await Col("users")
-                .Find(F.And(Eq("role", "Doctor"), F.Ne("isActive", false), F.Ne("availability", "Unavailable")))
-                .Sort(S.Ascending("fullName")).ToListAsync();
-            if (doctors.Count == 0) { ShowInfo("No doctors are available right now.", "No doctor"); return; }
+            // show ALL active doctors, with their availability
+            var doctors = await Col("users").Find(ActiveDoctors).Sort(S.Ascending("fullName")).ToListAsync();
+            int firstAvailable = doctors.FindIndex(IsAvailable);
+            if (firstAvailable < 0) { ShowInfo("No doctors are available right now.", "No doctor"); return; }
 
             var cbo = Combo(ComboBoxStyle.DropDownList);
             foreach (var d in doctors)
-                cbo.Items.Add($"{Str(d, "fullName")} ({Str(d, "username")})");
-            cbo.SelectedIndex = 0;
+                cbo.Items.Add($"{Str(d, "fullName")} ({Str(d, "username")}) - {Availability(d)}");
+            cbo.SelectedIndex = firstAvailable;
 
             var dtp = new DateTimePicker { Format = DateTimePickerFormat.Custom, CustomFormat = "yyyy-MM-dd HH:mm" };
 
-            if (!Prompt("Add Appointment", null, ("Doctor", cbo), ("Date / Time", dtp))) return;
+            BsonDocument doctor = null;
+            bool ok = Prompt("Add Appointment", () => {
+                try
+                {
+                    // re-read, in case the status changed while the dialog was open
+                    var id = doctors[cbo.SelectedIndex]["_id"];
+                    doctor = Col("users").Find(F.And(ActiveDoctors, Eq("_id", id))).FirstOrDefault();
+                    if (doctor == null) return "This doctor account is no longer active.";
+                    return IsAvailable(doctor) ? null
+                        : "This doctor is unavailable. Please choose another doctor.";
+                }
+                catch (Exception ex) { return $"Could not check availability:\n{ex.Message}"; }
+            }, ("Doctor", cbo), ("Date / Time", dtp));
+            if (!ok) return;
 
-            var doctor = doctors[cbo.SelectedIndex];
             await Appointments.InsertOneAsync(new BsonDocument {
                 { "clinicId", ClinicId },
                 { "patientId", patient["_id"] },
@@ -496,11 +415,12 @@ namespace MediTrack.Receptionist
                 { "createdBy", _username }
             });
 
-            await LoadDoctorsAsync();      // refreshes the doctor filter
+            await LoadDoctorsAsync();
             await LoadStatusesAsync();
             await LoadAppointmentsAsync();
             ShowInfo("Appointment added.", "Success");
         });
+
         private Task LoadAppointmentsAsync() => Run("loading appointments", async () => {
             var filters = new List<FilterDefinition<BsonDocument>>();
             if (dtFrom.Checked) filters.Add(F.Gte("appointmentDate", dtFrom.Value.Date.ToUniversalTime()));
@@ -557,9 +477,8 @@ namespace MediTrack.Receptionist
             {
                 case Keys.Escape: btnLogOut_Click(sender, e); break;
                 case Keys.F1: tabs.SelectedTab = tabPatients; break;
-                case Keys.F2: OpenConsultation(); break;
-                case Keys.F3: tabs.SelectedTab = tabAppts; break;
-                case Keys.F4: tabs.SelectedTab = tabDoctors; break;
+                case Keys.F2: tabs.SelectedTab = tabAppts; break;
+                case Keys.F3: tabs.SelectedTab = tabDoctors; break;
                 case Keys.F5: btnRefresh_Click(sender, e); break;
                 default: return;
             }
