@@ -17,6 +17,14 @@ namespace MediTrack.Admin
             Collation = new Collation("en", strength: CollationStrength.Primary)
         };
 
+        // One row of the Common Diagnoses grid, matching the fields of the doctor's diagnosis form.
+        private class DiagnosisRow
+        {
+            public string Diagnosis, Patient, BirthDate, Notes;
+            public int Cases;
+            public DateTime ServiceDate;
+        }
+
         private static IMongoCollection<BsonDocument> Appointments =>
             DatabaseService.GetDatabase().GetCollection<BsonDocument>("appointments");
         private static IMongoCollection<BsonDocument> Patients =>
@@ -35,8 +43,8 @@ namespace MediTrack.Admin
             _sessionToken = sessionToken;
             _companyId = CompanyService.GetCompanyId(companyName);
 
-            SetUserContext(_username, _userId, _sessionToken);   
-            SetUserContext(_username, _companyId);              
+            SetUserContext(_username, _userId, _sessionToken);
+            SetUserContext(_username, _companyId);
 
             lblAdminName.Text = _username + " | Admin";
             titleLabel.Text = _companyName + " ";
@@ -152,7 +160,8 @@ namespace MediTrack.Admin
         private async Task LoadPatientVisitsAsync()
         {
             string period = cmbPeriod.Text;
-            List<BsonDocument> docs = await LoadConsultationsAsync();
+            Dictionary<ObjectId, BsonDocument> patients = await LoadPatientsAsync();
+            List<BsonDocument> docs = await LoadConsultationsAsync(patients);
             SortedDictionary<DateTime, int> visitCount = new SortedDictionary<DateTime, int>();
             Dictionary<DateTime, HashSet<string>> patientsInPeriod = new Dictionary<DateTime, HashSet<string>>();
 
@@ -180,63 +189,101 @@ namespace MediTrack.Admin
 
         private async Task LoadCommonDiagnosesAsync()
         {
-            List<BsonDocument> docs = await LoadConsultationsAsync();
+            Dictionary<ObjectId, BsonDocument> patients = await LoadPatientsAsync();
+            List<BsonDocument> docs = await LoadConsultationsAsync(patients);
 
+            // OrdinalIgnoreCase makes "Cold" and "cold" count as the same diagnosis.
             Dictionary<string, int> counts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-            int total = 0;
+            List<DiagnosisRow> rows = new List<DiagnosisRow>();
 
+            // First pass: build one row per consultation and count the cases of each diagnosis.
             foreach (BsonDocument doc in docs)
             {
                 string diagnosis = Str(doc, "diagnosis").Trim();
-                if (diagnosis == "") continue;
+                if (diagnosis == "") continue;   // skip blank diagnoses
+
+                DiagnosisRow row = new DiagnosisRow();
+                row.Diagnosis = diagnosis;
+                row.ServiceDate = LocalDate(doc, "createdAt");
+                row.Notes = Str(doc, "notes");
+                row.Patient = Str(doc, "patientName");
+                row.BirthDate = "";
+
+                // The birth date (and a backup name) are in the patient's own record.
+                BsonDocument patient;
+                if (doc.Contains("patientId") && doc["patientId"].IsObjectId
+                    && patients.TryGetValue(doc["patientId"].AsObjectId, out patient))
+                {
+                    if (row.Patient == "") row.Patient = Str(patient, "fullName");
+                    if (patient.Contains("birthDate") && patient["birthDate"].IsBsonDateTime)
+                        row.BirthDate = LocalDate(patient, "birthDate").ToString("MMM dd, yyyy");
+                }
 
                 if (counts.ContainsKey(diagnosis)) counts[diagnosis]++;
                 else counts[diagnosis] = 1;
-                total++;
+                rows.Add(row);
             }
 
-            List<KeyValuePair<string, int>> sorted = new List<KeyValuePair<string, int>>(counts);
-            sorted.Sort(CompareByCases);
+            // Second pass: counting is finished, so every row can now know its diagnosis total.
+            foreach (DiagnosisRow row in rows) row.Cases = counts[row.Diagnosis];
 
-            SetColumns("Rank", "Diagnosis", "Cases", "% of Total");
+            rows.Sort(CompareDiagnosisRows);
 
-            int rank = 1;
-            foreach (KeyValuePair<string, int> item in sorted)
+            SetColumns("Diagnosis", "Patient's Name", "Date of Birth", "Date of Service", "Additional Notes");
+            dgvReport.Columns["Additional Notes"].FillWeight = 200;   // notes need more room
+
+            foreach (DiagnosisRow row in rows)
             {
-                double percent = item.Value * 100.0 / total;
-                dgvReport.Rows.Add(rank, item.Key, item.Value, percent.ToString("0.#") + "%");
-                rank++;
+                dgvReport.Rows.Add(row.Diagnosis, row.Patient, row.BirthDate,
+                    row.ServiceDate.ToString("MMM dd, yyyy"), row.Notes);
             }
         }
 
-        private static int CompareByCases(KeyValuePair<string, int> a, KeyValuePair<string, int> b)
+        // Used by Sort: the most common diagnosis first, the same diagnosis kept together
+        // (A to Z when two have the same count), and the newest visit first inside each one.
+        private static int CompareDiagnosisRows(DiagnosisRow a, DiagnosisRow b)
         {
-            if (a.Value != b.Value) return b.Value.CompareTo(a.Value);
-            return string.Compare(a.Key, b.Key, StringComparison.OrdinalIgnoreCase);
+            if (a.Cases != b.Cases) return b.Cases.CompareTo(a.Cases);
+
+            int byName = string.Compare(a.Diagnosis, b.Diagnosis, StringComparison.OrdinalIgnoreCase);
+            if (byName != 0) return byName;
+
+            return b.ServiceDate.CompareTo(a.ServiceDate);
         }
 
-        private async Task<List<BsonDocument>> LoadConsultationsAsync()
+        // This company's patients, keyed by ID. We need their birth dates, and their IDs to find consultations.
+        private async Task<Dictionary<ObjectId, BsonDocument>> LoadPatientsAsync()
         {
-            var f = Builders<BsonDocument>.Filter;
-
-            List<BsonDocument> patientDocs = await Patients
-                .Find(f.Eq("company", _companyName), CaseInsensitive)
-                .Project(Builders<BsonDocument>.Projection.Include("_id"))
+            List<BsonDocument> docs = await Patients
+                .Find(Builders<BsonDocument>.Filter.Eq("company", _companyName), CaseInsensitive)
+                .Project(Builders<BsonDocument>.Projection.Include("fullName").Include("birthDate"))
                 .ToListAsync();
 
+            Dictionary<ObjectId, BsonDocument> patients = new Dictionary<ObjectId, BsonDocument>();
+            foreach (BsonDocument p in docs) patients[p["_id"].AsObjectId] = p;
+            return patients;
+        }
+
+        // Consultations don't store a company, so we only take the ones that belong to this company's patients.
+        private async Task<List<BsonDocument>> LoadConsultationsAsync(Dictionary<ObjectId, BsonDocument> patients)
+        {
             List<BsonValue> patientIds = new List<BsonValue>();
-            foreach (BsonDocument p in patientDocs) patientIds.Add(p["_id"]);
+            foreach (ObjectId id in patients.Keys) patientIds.Add(id);
 
             if (patientIds.Count == 0) return new List<BsonDocument>();
 
+            var f = Builders<BsonDocument>.Filter;
             var filter = f.And(
                 f.In("patientId", patientIds),
                 f.Gte("createdAt", FromUtc()),
                 f.Lt("createdAt", ToUtc()));
 
+            // Only the fields we need are loaded, which keeps it fast.
             return await Consultations
                 .Find(filter)
-                .Project(Builders<BsonDocument>.Projection.Include("createdAt").Include("patientId").Include("diagnosis"))
+                .Project(Builders<BsonDocument>.Projection
+                    .Include("createdAt").Include("patientId").Include("diagnosis")
+                    .Include("patientName").Include("notes"))
                 .ToListAsync();
         }
 
