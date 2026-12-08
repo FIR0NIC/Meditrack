@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "F:\\Meditrack\\MediTrack\\DBConfigSetup\\DBConfigSetup.csproj": {}
+    "E:\\Meditrack\\MediTrack\\DBConfigSetup\\DBConfigSetup.csproj": {}
   },
   "projects": {
-    "F:\\Meditrack\\MediTrack\\DBConfigSetup\\DBConfigSetup.csproj": {
+    "E:\\Meditrack\\MediTrack\\DBConfigSetup\\DBConfigSetup.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "F:\\Meditrack\\MediTrack\\DBConfigSetup\\DBConfigSetup.csproj",
+        "projectUniqueName": "E:\\Meditrack\\MediTrack\\DBConfigSetup\\DBConfigSetup.csproj",
         "projectName": "DBConfigSetup",
-        "projectPath": "F:\\Meditrack\\MediTrack\\DBConfigSetup\\DBConfigSetup.csproj",
-        "packagesPath": "C:\\Users\\Geo\\.nuget\\packages\\",
-        "outputPath": "F:\\Meditrack\\MediTrack\\DBConfigSetup\\obj\\",
+        "projectPath": "E:\\Meditrack\\MediTrack\\DBConfigSetup\\DBConfigSetup.csproj",
+        "packagesPath": "C:\\Users\\phant\\.nuget\\packages\\",
+        "outputPath": "E:\\Meditrack\\MediTrack\\DBConfigSetup\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Geo\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\phant\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -26,7 +26,6 @@
         },
         "frameworks": {
           "net8.0": {
-            "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {}
           }
@@ -41,11 +40,10 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0": {
-          "framework": "net8.0",
           "targetAlias": "net8.0",
           "dependencies": {
             "Npgsql": {
@@ -73,7 +71,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.311/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

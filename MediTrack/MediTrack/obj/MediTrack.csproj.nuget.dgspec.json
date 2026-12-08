@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "F:\\Meditrack\\MediTrack\\MediTrack\\MediTrack.csproj": {}
+    "E:\\Meditrack\\MediTrack\\MediTrack\\MediTrack.csproj": {}
   },
   "projects": {
-    "F:\\Meditrack\\MediTrack\\MediTrack\\MediTrack.csproj": {
+    "E:\\Meditrack\\MediTrack\\MediTrack\\MediTrack.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "F:\\Meditrack\\MediTrack\\MediTrack\\MediTrack.csproj",
+        "projectUniqueName": "E:\\Meditrack\\MediTrack\\MediTrack\\MediTrack.csproj",
         "projectName": "MediTrack",
-        "projectPath": "F:\\Meditrack\\MediTrack\\MediTrack\\MediTrack.csproj",
-        "packagesPath": "C:\\Users\\Geo\\.nuget\\packages\\",
-        "outputPath": "F:\\Meditrack\\MediTrack\\MediTrack\\obj\\",
+        "projectPath": "E:\\Meditrack\\MediTrack\\MediTrack\\MediTrack.csproj",
+        "packagesPath": "C:\\Users\\phant\\.nuget\\packages\\",
+        "outputPath": "E:\\Meditrack\\MediTrack\\MediTrack\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Geo\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\phant\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -25,8 +25,7 @@
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
-          "net8.0-windows": {
-            "framework": "net8.0-windows7.0",
+          "net8.0-windows7.0": {
             "targetAlias": "net8.0-windows",
             "projectReferences": {}
           }
@@ -41,11 +40,10 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
-        "net8.0-windows": {
-          "framework": "net8.0-windows7.0",
+        "net8.0-windows7.0": {
           "targetAlias": "net8.0-windows",
           "dependencies": {
             "DnsClient": {
@@ -108,7 +106,7 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.311/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

@@ -69,7 +69,7 @@ namespace MediTrack
             // Login is already recorded in the loginAudit collection by LoginService.
 
             // Route by MongoDB role: "Admin", "Doctor", "Receptionist"
-            Form dashboard = result.Role.ToUpperInvariant() switch
+            Form dashboard = result.Role?.ToUpperInvariant() switch
             {
                 "ADMIN" => new AdminDashboard(username, result.CompanyName, result.UserId, result.SessionToken),
                 "DOCTOR" => new DoctorDashboard(username, result.CompanyName, result.UserId, result.SessionToken),
@@ -83,6 +83,22 @@ namespace MediTrack
                     $"The role '{result.Role}' has no dashboard assigned.\nPlease contact an administrator.",
                     "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
+            }
+
+            // Only doctors without a saved profile see the form
+            if (dashboard is DoctorDashboard doctorDashboard && DoctorProfileService.Get(result.UserId) == null)
+            {
+                Hide();
+                using (var info = new DoctorInformation(username, result.CompanyName,
+                           result.UserId, result.SessionToken, doctorDashboard))
+                {
+                    if (info.ShowDialog() != DialogResult.OK)
+                    {
+                        doctorDashboard.Dispose();
+                        Show();
+                        return;
+                    }
+                }
             }
 
             dashboard.Show();
