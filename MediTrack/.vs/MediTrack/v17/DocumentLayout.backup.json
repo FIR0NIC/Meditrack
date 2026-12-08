@@ -7,11 +7,11 @@
       "RelativeMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|solutionrelative:meditrack\\admin\\admindashboard.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|d:\\albert\\documents\\meditrack\\meditrack\\meditrack\\meditrack\\admin\\auditlogs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|D:\\Albert\\Documents\\meditrack\\Meditrack\\MediTrack\\meditrack\\admin\\auditlogs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|solutionrelative:meditrack\\admin\\auditlogs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|d:\\albert\\documents\\meditrack\\meditrack\\meditrack\\meditrack\\admin\\reports.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|D:\\Albert\\Documents\\meditrack\\Meditrack\\MediTrack\\meditrack\\admin\\reports.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{F7AC4250-5555-4E78-8632-811FC8D1ECB1}|MediTrack\\MediTrack.csproj|solutionrelative:meditrack\\admin\\reports.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
@@ -82,6 +82,10 @@
               "IsPinned": true
             },
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
               "$type": "Document",
               "DocumentIndex": 2,
               "Title": "Reports.cs [Design]",
@@ -90,8 +94,7 @@
               "ToolTip": "D:\\Albert\\Documents\\meditrack\\Meditrack\\MediTrack\\MediTrack\\Admin\\Reports.cs [Design]",
               "RelativeToolTip": "MediTrack\\Admin\\Reports.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T18:54:37.198Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2026-12-08T18:54:37.198Z"
             },
             {
               "$type": "Document",
@@ -102,12 +105,7 @@
               "ToolTip": "D:\\Albert\\Documents\\meditrack\\Meditrack\\MediTrack\\MediTrack\\Admin\\AuditLogs.cs [Design]",
               "RelativeToolTip": "MediTrack\\Admin\\AuditLogs.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T18:54:27.273Z",
-              "EditorCaption": " [Design]"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+              "WhenOpened": "2026-12-08T18:54:27.273Z"
             },
             {
               "$type": "Document",
@@ -117,7 +115,7 @@
               "RelativeDocumentMoniker": "MediTrack\\Admin\\AdminDashboard.Designer.cs",
               "ToolTip": "D:\\Albert\\Documents\\meditrack\\Meditrack\\MediTrack\\MediTrack\\Admin\\AdminDashboard.Designer.cs",
               "RelativeToolTip": "MediTrack\\Admin\\AdminDashboard.Designer.cs",
-              "ViewState": "AgIAAKoAAAAAAAAAAAAUwL4AAAA1AAAAAAAAAA==",
+              "ViewState": "AgIAAKEAAAAAAAAAAAAUwL8AAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-08T18:48:56.338Z",
               "EditorCaption": ""
@@ -145,8 +143,7 @@
               "RelativeToolTip": "MediTrack\\Doctor\\DoctorDiagnosis.cs",
               "ViewState": "AgIAAHYAAAAAAAAAAAAYwI8AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T16:36:10.291Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-08T16:36:10.291Z"
             },
             {
               "$type": "Document",
@@ -179,8 +176,7 @@
               "ToolTip": "D:\\Albert\\Documents\\meditrack\\Meditrack\\MediTrack\\MediTrack\\Admin\\ManageUsers.cs [Design]",
               "RelativeToolTip": "MediTrack\\Admin\\ManageUsers.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T16:03:35.11Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2026-12-08T16:03:35.11Z"
             },
             {
               "$type": "Document",
