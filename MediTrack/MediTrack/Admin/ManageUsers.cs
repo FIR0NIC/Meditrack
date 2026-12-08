@@ -734,7 +734,17 @@ namespace MediTrack.Admin
             AdminDashboard dash = new AdminDashboard(_username, _companyName, _userId, _sessionToken);
             this.Hide();
             dash.Show();
-            
+
+        }
+
+        private void ManageUsers_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cmbUserLevel_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
