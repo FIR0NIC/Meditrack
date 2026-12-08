@@ -53,7 +53,7 @@
             titleBar.Name = "titleBar";
             titleBar.Size = new Size(1264, 48);
             titleBar.TabIndex = 17;
-            titleBar.Paint += titleBar_Paint;
+            //titleBar.Paint += titleBar_Paint;
             // 
             // lblAdminName
             // 
@@ -151,7 +151,7 @@
             btnSalesReport.Text = "REPORTS";
             btnSalesReport.TextAlign = ContentAlignment.BottomCenter;
             btnSalesReport.UseVisualStyleBackColor = false;
-            btnSalesReport.Click += btnSalesReport_Click;
+            //btnSalesReport.Click += btnSalesReport_Click;
             // 
             // btnSettings
             // 
@@ -189,7 +189,7 @@
             btnAudit.Text = "AUDIT LOGS";
             btnAudit.TextAlign = ContentAlignment.BottomCenter;
             btnAudit.UseVisualStyleBackColor = false;
-            btnAudit.Click += btnAudit_Click;
+            //btnAudit.Click += btnAudit_Click;
             // 
             // label1
             // 
